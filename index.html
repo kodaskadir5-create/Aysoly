@@ -443,7 +443,7 @@
         <div class="rounded-2xl bg-black/35 border border-amber-400/25 p-3 space-y-2.5">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-300">
-              15 Kategori • Sıralı Teklif & "Alsın" Butonu
+              15 Kategori • Canlı Ortak Malzeme & "Alsın" Kuralı
             </span>
             <button
               id="btn-auc-restart"
@@ -518,14 +518,14 @@
               <button
                 id="btn-auc-submit-bid"
                 type="button"
-                class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:brightness-110 text-slate-950 font-black text-sm cursor-pointer disabled:opacity-45"
+                class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:brightness-110 text-slate-950 font-black text-sm cursor-pointer"
               >
                 💸 Teklif Ver
               </button>
               <button
                 id="btn-auc-let-take"
                 type="button"
-                class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-400 to-teal-500 hover:brightness-110 text-slate-950 font-black text-sm cursor-pointer disabled:opacity-45"
+                class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-400 to-teal-500 hover:brightness-110 text-slate-950 font-black text-sm cursor-pointer"
               >
                 ✅ Alsın
               </button>
@@ -909,7 +909,7 @@
       }
     };
 
-    const STORAGE_KEY = 'aysoly_couple_state_v8';
+    const STORAGE_KEY = 'aysoly_couple_state_v9';
 
     function loadSavedState() {
       try {
@@ -955,6 +955,7 @@
       reflexPhase: 'waiting',
       reflexTimer: null,
       reflexGoAt: 0,
+      lastSyncTs: 0,
       auction: {
         category: 'toast',
         items: [],
@@ -966,7 +967,8 @@
         highestAmount: 0,
         statusNote: 'Önce Oyuncu 1 teklif versin; sonra Oyuncu 2 teklif verir veya "Alsın" der.',
         finished: false,
-        aiVerdict: ''
+        aiVerdict: '',
+        updatedAt: 0
       }
     };
 
@@ -981,6 +983,33 @@
       return shuffleArr([...pickedReal, ...pickedAbsurd]);
     }
 
+    function normalizeAuction(rawAuc) {
+      const cat = rawAuc && rawAuc.category && AUCTION_POOL[rawAuc.category] ? rawAuc.category : 'toast';
+      const items = Array.isArray(rawAuc?.items) && rawAuc.items.length > 0
+        ? rawAuc.items
+        : buildAuctionDeck(cat);
+      return {
+        category: cat,
+        items,
+        step: typeof rawAuc?.step === 'number' ? rawAuc.step : 0,
+        budgets: {
+          p1: typeof rawAuc?.budgets?.p1 === 'number' ? rawAuc.budgets.p1 : 20,
+          p2: typeof rawAuc?.budgets?.p2 === 'number' ? rawAuc.budgets.p2 : 20
+        },
+        bags: {
+          p1: Array.isArray(rawAuc?.bags?.p1) ? rawAuc.bags.p1 : [],
+          p2: Array.isArray(rawAuc?.bags?.p2) ? rawAuc.bags.p2 : []
+        },
+        turn: rawAuc?.turn === 'p2' ? 'p2' : 'p1',
+        highestBidder: rawAuc?.highestBidder === 'p1' || rawAuc?.highestBidder === 'p2' ? rawAuc.highestBidder : null,
+        highestAmount: typeof rawAuc?.highestAmount === 'number' ? rawAuc.highestAmount : 0,
+        statusNote: rawAuc?.statusNote || `Sıra ${appState.p1Name}'de: ilk teklifi ver.`,
+        finished: Boolean(rawAuc?.finished),
+        aiVerdict: rawAuc?.aiVerdict || '',
+        updatedAt: typeof rawAuc?.updatedAt === 'number' ? rawAuc.updatedAt : Date.now()
+      };
+    }
+
     function renderCategoryButtons() {
       const box = document.getElementById('auc-category-buttons');
       box.innerHTML = '';
@@ -993,12 +1022,15 @@
           ? 'auc-cat-btn px-2.5 py-1.5 rounded-xl text-xs font-extrabold cursor-pointer bg-amber-400 text-slate-950'
           : 'auc-cat-btn px-2.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer bg-slate-900 text-slate-200 border border-slate-700 hover:border-amber-400/50';
         btn.textContent = `${pack.emoji} ${pack.shortName}`;
-        btn.addEventListener('click', () => initAuction(key));
+        btn.addEventListener('click', () => {
+          initAuction(key);
+        });
         box.appendChild(btn);
       });
     }
 
     function initAuction(category = appState.auction.category) {
+      appState.activeMode = 'auction';
       appState.auction = {
         category,
         items: buildAuctionDeck(category),
@@ -1010,15 +1042,17 @@
         highestAmount: 0,
         statusNote: `Sıra ${appState.p1Name}'de: ilk teklifi ver.`,
         finished: false,
-        aiVerdict: ''
+        aiVerdict: '',
+        updatedAt: Date.now()
       };
+      updateHeaderAndScores();
       renderAuction();
       pushFullRoomState();
     }
 
     function scoreAuctionBag(bag) {
       let pts = 0;
-      bag.forEach((it) => {
+      (bag || []).forEach((it) => {
         pts += it.isAbsurd ? -8 : 10;
       });
       return pts;
@@ -1069,7 +1103,8 @@
     }
 
     function renderAuction() {
-      const auc = appState.auction;
+      const auc = normalizeAuction(appState.auction);
+      appState.auction = auc;
       const pack = AUCTION_POOL[auc.category] || AUCTION_POOL.toast;
       renderCategoryButtons();
 
@@ -1127,7 +1162,7 @@
       document.getElementById('auc-active-card').classList.remove('hidden');
       document.getElementById('auc-final-summary').classList.add('hidden');
 
-      const item = auc.items[auc.step];
+      const item = auc.items[auc.step] || { emoji: '🧀', name: 'Malzeme', isAbsurd: false };
       document.getElementById('auc-round-label').textContent =
         `${pack.label.toUpperCase()} • MALZEME ${auc.step + 1} / ${auc.items.length}`;
 
@@ -1153,10 +1188,17 @@
 
       const activeTurnName = auc.turn === 'p1' ? appState.p1Name : appState.p2Name;
       const activeBudget = auc.budgets[auc.turn];
-      document.getElementById('auc-turn-indicator').textContent = `Sıra: ${activeTurnName}`;
+      const isMyTurn = appState.role === auc.turn;
+
+      document.getElementById('auc-turn-indicator').textContent = isMyTurn
+        ? `Sıra Sende (${activeTurnName})`
+        : `Sıra: ${activeTurnName} (Bekleniyor...)`;
       document.getElementById('auc-max-hint').textContent = `${activeTurnName} Bütçesi: ${activeBudget} TL`;
 
       const bidInput = document.getElementById('auc-bid-input');
+      const submitBtn = document.getElementById('btn-auc-submit-bid');
+      const takeBtn = document.getElementById('btn-auc-let-take');
+
       bidInput.max = String(activeBudget);
       const minSuggested = Math.min(activeBudget, Math.max(0, auc.highestBidder ? auc.highestAmount + 1 : 1));
       if (Number(bidInput.value) > activeBudget) {
@@ -1165,18 +1207,24 @@
         bidInput.value = String(minSuggested);
       }
 
-      // Aktif sırada olan oyuncu kendi ekranından veya tek cihazdan oynayabilir
-      const canAct = appState.role === auc.turn || !isFirebaseConfigured();
-      bidInput.disabled = !canAct;
-      document.getElementById('btn-auc-submit-bid').disabled = !canAct;
-      document.getElementById('btn-auc-let-take').disabled = !canAct;
+      bidInput.disabled = false;
+      submitBtn.disabled = false;
+      takeBtn.disabled = false;
+
+      if (isMyTurn) {
+        submitBtn.className = 'px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:brightness-110 text-slate-950 font-black text-sm cursor-pointer shadow-lg';
+        takeBtn.className = 'px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-400 to-teal-500 hover:brightness-110 text-slate-950 font-black text-sm cursor-pointer shadow-lg';
+      } else {
+        submitBtn.className = 'px-5 py-2.5 rounded-xl bg-amber-500/45 hover:bg-amber-500/65 text-amber-100 font-black text-sm cursor-pointer border border-amber-300/30';
+        takeBtn.className = 'px-5 py-2.5 rounded-xl bg-emerald-500/45 hover:bg-emerald-500/65 text-emerald-100 font-black text-sm cursor-pointer border border-emerald-300/30';
+      }
 
       document.getElementById('auc-status-line').textContent =
-        auc.statusNote || `${activeTurnName} teklif versin veya "Alsın" tuşuna bassın.`;
+        auc.statusNote || `Sıra ${activeTurnName}'de: teklif ver veya "Alsın" tuşuna bas.`;
     }
 
     function finalizeItemToRecipient(recipientRole, priceToPay) {
-      const auc = appState.auction;
+      const auc = normalizeAuction(appState.auction);
       if (auc.finished || auc.step >= auc.items.length) return;
 
       let buyer = recipientRole || auc.highestBidder || 'p1';
@@ -1218,14 +1266,15 @@
         auc.statusNote = `${buyerName} ürünü ${paid} TL'ye aldı! Yeni malzeme için sıra ${appState.p1Name}'de.`;
       }
 
+      auc.updatedAt = Date.now();
+      appState.auction = auc;
       SoftAudio.reveal(!item.isAbsurd);
       renderAuction();
       pushFullRoomState();
     }
 
-    // Teklif Ver butonu: teklifi kaydeder ve sırayı diğer oyuncuya geçirir
     document.getElementById('btn-auc-submit-bid').addEventListener('click', () => {
-      const auc = appState.auction;
+      const auc = normalizeAuction(appState.auction);
       if (auc.finished) return;
 
       const currentBidder = auc.turn;
@@ -1234,7 +1283,6 @@
       if (Number.isNaN(val) || val < 0) val = 0;
       if (val > maxBudget) val = maxBudget;
 
-      // Eğer önceki teklif varsa ve yeni teklif daha düşükse en az mevcut teklife eşit veya büyük yap
       if (auc.highestBidder && auc.highestBidder !== currentBidder && val < auc.highestAmount) {
         val = Math.min(maxBudget, auc.highestAmount);
       }
@@ -1248,19 +1296,20 @@
       const nextName = nextTurn === 'p1' ? appState.p1Name : appState.p2Name;
 
       auc.statusNote = `${bidderName} ${val} TL teklif verdi! Sıra ${nextName}'de: teklif ver veya "Alsın" de.`;
+      auc.updatedAt = Date.now();
+      appState.auction = auc;
+
       SoftAudio.lock();
       renderAuction();
       pushFullRoomState();
     });
 
-    // "Alsın" butonu: mevcut oyuncu almak istemediğinde en son teklifi veren oyuncuya ürünü verir
     document.getElementById('btn-auc-let-take').addEventListener('click', () => {
-      const auc = appState.auction;
+      const auc = normalizeAuction(appState.auction);
       if (auc.finished) return;
 
       const decliner = auc.turn;
       const otherPlayer = decliner === 'p1' ? 'p2' : 'p1';
-      // En son teklifi veren varsa o alır; henüz kimse teklif vermediyse (ör. Oyuncu 1 0 TL ile başlatıp Oyuncu 2 "Alsın" dediyse) Oyuncu 1 alır
       const winner = auc.highestBidder || otherPlayer;
       const price = auc.highestBidder ? auc.highestAmount : 0;
 
@@ -1269,7 +1318,7 @@
 
     document.querySelectorAll('.auc-quick-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const activeBudget = appState.auction.budgets[appState.auction.turn];
+        const activeBudget = appState.auction.budgets[appState.auction.turn] ?? 20;
         const qVal = Math.min(activeBudget, Number(btn.getAttribute('data-quick')) || 0);
         document.getElementById('auc-bid-input').value = String(qVal);
       });
@@ -1277,6 +1326,7 @@
 
     document.getElementById('btn-auc-ask-ai').addEventListener('click', () => {
       appState.auction.aiVerdict = generateAiJudgeVerdict();
+      appState.auction.updatedAt = Date.now();
       SoftAudio.reveal(true);
       renderAuction();
       pushFullRoomState();
@@ -1328,12 +1378,14 @@
       persistState();
       if (!isFirebaseConfigured()) return;
       try {
+        const now = Date.now();
+        appState.lastSyncTs = now;
         await fetch(getRoomEndpoint(), {
           method: 'PATCH',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             ...fields,
-            updatedAt: Date.now()
+            updatedAt: now
           })
         });
       } catch (e) {}
@@ -1343,6 +1395,9 @@
       persistState();
       if (!isFirebaseConfigured()) return;
       try {
+        const now = Date.now();
+        appState.lastSyncTs = now;
+        appState.auction.updatedAt = now;
         await fetch(getRoomEndpoint(), {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
@@ -1356,7 +1411,7 @@
             p2Choice: appState.p2Choice,
             scores: appState.scores,
             auction: appState.auction,
-            updatedAt: Date.now()
+            updatedAt: now
           })
         });
       } catch (e) {}
@@ -1365,7 +1420,9 @@
     async function pullRoomSync() {
       if (!isFirebaseConfigured()) return;
       try {
-        const res = await fetch(getRoomEndpoint());
+        const res = await fetch(`${getRoomEndpoint()}${getRoomEndpoint().includes('?') ? '&' : '?'}t=${Date.now()}`, {
+          cache: 'no-store'
+        });
         if (!res.ok) return;
         const data = await res.json();
         if (!data) return;
@@ -1416,21 +1473,43 @@
           changed = true;
         }
 
-        if (data.auction && JSON.stringify(data.auction) !== JSON.stringify(appState.auction)) {
-          appState.auction = data.auction;
-          changed = true;
+        if (data.auction && Array.isArray(data.auction.items) && data.auction.items.length > 0) {
+          const remoteAuc = normalizeAuction(data.auction);
+          const localAuc = normalizeAuction(appState.auction);
+          const isDifferent =
+            remoteAuc.category !== localAuc.category ||
+            remoteAuc.step !== localAuc.step ||
+            remoteAuc.turn !== localAuc.turn ||
+            remoteAuc.highestBidder !== localAuc.highestBidder ||
+            remoteAuc.highestAmount !== localAuc.highestAmount ||
+            remoteAuc.finished !== localAuc.finished ||
+            remoteAuc.aiVerdict !== localAuc.aiVerdict ||
+            remoteAuc.budgets.p1 !== localAuc.budgets.p1 ||
+            remoteAuc.budgets.p2 !== localAuc.budgets.p2 ||
+            remoteAuc.bags.p1.length !== localAuc.bags.p1.length ||
+            remoteAuc.bags.p2.length !== localAuc.bags.p2.length ||
+            JSON.stringify(remoteAuc.items) !== JSON.stringify(localAuc.items);
+
+          if (isDifferent) {
+            appState.auction = remoteAuc;
+            changed = true;
+          }
         }
 
         if (changed) {
           updateHeaderAndScores();
-          if (!document.getElementById('arena-screen').classList.contains('hidden')) {
-            if (appState.activeMode === 'auction') {
-              renderAuction();
-            } else {
-              renderQuestionArena();
-              if (appState.p1Choice !== null && appState.p2Choice !== null && !appState.revealed) {
-                revealChoices(false);
-              }
+          if (appState.activeMode === 'auction') {
+            document.getElementById('lobby-screen').classList.add('hidden');
+            document.getElementById('arena-screen').classList.remove('hidden');
+            document.getElementById('question-mode-box').classList.add('hidden');
+            document.getElementById('lock-status-strip').classList.add('hidden');
+            document.getElementById('reflex-mode-box').classList.add('hidden');
+            document.getElementById('auction-mode-box').classList.remove('hidden');
+            renderAuction();
+          } else if (!document.getElementById('arena-screen').classList.contains('hidden')) {
+            renderQuestionArena();
+            if (appState.p1Choice !== null && appState.p2Choice !== null && !appState.revealed) {
+              revealChoices(false);
             }
           }
         }
@@ -1452,13 +1531,16 @@
     document.getElementById('btn-role-p1').addEventListener('click', () => {
       appState.role = 'p1';
       updateRoleButtons();
+      updateHeaderAndScores();
       persistState();
     });
 
     document.getElementById('btn-role-p2').addEventListener('click', () => {
       appState.role = 'p2';
       updateRoleButtons();
+      updateHeaderAndScores();
       persistState();
+      pullRoomSync();
     });
 
     function updateHeaderAndScores() {
@@ -1738,7 +1820,7 @@
       persistState();
     }
 
-    function enterMode(mode) {
+    async function enterMode(mode) {
       appState.activeMode = mode;
       appState.roundIndex = 0;
       appState.deckOrder = buildShuffledDeck(mode);
@@ -1762,13 +1844,28 @@
         document.getElementById('reflex-mode-box').classList.add('hidden');
         document.getElementById('auction-mode-box').classList.remove('hidden');
         updateHeaderAndScores();
+
+        if (appState.role === 'p2' && isFirebaseConfigured()) {
+          try {
+            const res = await fetch(`${getRoomEndpoint()}${getRoomEndpoint().includes('?') ? '&' : '?'}t=${Date.now()}`, {
+              cache: 'no-store'
+            });
+            const data = await res.json();
+            if (data && data.auction && Array.isArray(data.auction.items) && data.auction.items.length > 0) {
+              appState.auction = normalizeAuction(data.auction);
+              renderAuction();
+              return;
+            }
+          } catch (e) {}
+        }
+
         initAuction(appState.auction.category || 'toast');
       } else {
         renderQuestionArena();
         if (appState.role === 'p1') {
-          pushFullRoomState();
+          await pushFullRoomState();
         } else {
-          pullRoomSync();
+          await pullRoomSync();
         }
       }
     }
@@ -1903,7 +2000,7 @@
 
     pollHandle = setInterval(() => {
       if (isFirebaseConfigured()) pullRoomSync();
-    }, 1500);
+    }, 1200);
   </script>
 </body>
 </html>

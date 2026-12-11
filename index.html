@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#14091d" />
+  <title>Bizim Oyun — 4 Modlu Canlı Odalı Çift Oyunu</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(244, 63, 94, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 85% 20%, rgba(168, 85, 247, 0.16) 0%, transparent 45%),
+        linear-gradient(180deg, #13081c 0%, #0b0714 55%, #07050d 100%);
+      color: #fdf4ff;
+      min-height: 100vh;
+      margin: 0;
+      overflow-x: hidden;
+    }
+
+    .glass-card {
+      background: rgba(24, 14, 36, 0.84);
+      border: 1px solid rgba(244, 114, 182, 0.22);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    .option-btn {
+      background: rgba(36, 20, 54, 0.9);
+      border: 1.5px solid rgba(232, 121, 249, 0.28);
+      transition: transform 0.12s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background: rgba(59, 28, 88, 0.95);
+      border-color: rgba(244, 114, 182, 0.65);
+    }
+
+    .option-btn:active:not(:disabled) {
+      transform: scale(0.985);
+    }
+
+    .option-btn.locked-choice {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.28), rgba(234, 88, 12, 0.25));
+      border-color: #fbbf24;
+      box-shadow: 0 0 18px rgba(251, 191, 36, 0.25);
+    }
+
+    .option-btn.reveal-win {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.3), rgba(5, 150, 105, 0.25));
+      border-color: #34d399;
+    }
+
+    .option-btn.reveal-miss {
+      background: rgba(30, 18, 42, 0.65);
+      border-color: rgba(148, 163, 184, 0.25);
+      opacity: 0.72;
+    }
+
+    .reflex-pad {
+      touch-action: manipulation;
+      transition: transform 0.08s ease, box-shadow 0.15s ease;
+    }
+
+    .reflex-pad:active {
+      transform: scale(0.97);
+    }
+  </style>
+</head>
+<body class="flex flex-col min-h-screen">
+
+  <!-- ÜST BAR: ODA DURUMU, SKOR VE AYARLAR -->
+  <header class="sticky top-0 z-30 border-b border-fuchsia-500/20 bg-[#11081a]/90 backdrop-blur-md">
+    <div class="max-w-4xl mx-auto px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-gradient-to-br from-rose-500 via-fuchsia-500 to-amber-400 flex items-center justify-center text-lg shadow-lg flex-shrink-0">
+          💞
+        </div>
+        <div class="truncate">
+          <div class="text-sm sm:text-base font-black tracking-tight text-white truncate">
+            BİZİM OYUN
+          </div>
+          <div id="header-room-status" class="text-[11px] text-rose-300/85 truncate">
+            Oda bekleniyor • Simülasyon / Canlı Mod
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 sm:gap-2 flex-shrink-0">
+        <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-fuchsia-950/60 border border-fuchsia-500/30 text-xs font-extrabold">
+          <span id="hud-p1-name" class="text-rose-300">Sen</span>
+          <span id="hud-p1-score" class="text-white">0</span>
+          <span class="text-fuchsia-400">:</span>
+          <span id="hud-p2-score" class="text-white">0</span>
+          <span id="hud-p2-name" class="text-amber-300">Sevgilim</span>
+        </div>
+
+        <button
+          id="btn-open-custom"
+          type="button"
+          class="px-2.5 py-2 rounded-xl bg-fuchsia-950/70 hover:bg-fuchsia-900 border border-fuchsia-400/35 text-xs font-bold text-fuchsia-200 cursor-pointer"
+          title="Özel Soru Ekle"
+        >
+          ✍️ <span class="hidden sm:inline">Soru Ekle</span>
+        </button>
+
+        <button
+          id="btn-open-sync"
+          type="button"
+          class="px-2.5 py-2 rounded-xl bg-rose-950/70 hover:bg-rose-900 border border-rose-400/35 text-xs font-bold text-rose-200 cursor-pointer"
+          title="Uzak Mesafe Canlı Bağlantı Ayarları"
+        >
+          📡 <span class="hidden sm:inline">Canlı Bağlantı</span>
+        </button>
+
+        <button
+          id="btn-toggle-sound"
+          type="button"
+          class="px-2.5 py-2 rounded-xl bg-slate-900/80 hover:bg-slate-800 border border-slate-700 text-xs font-bold text-slate-200 cursor-pointer"
+          title="Ses Efektleri"
+        >
+          🔊
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ANA İÇERİK ALANI -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-3 sm:px-5 py-4 sm:py-6 flex flex-col gap-4">
+
+    <!-- 1. GİRİŞ & ODA KURMA / KATILMA EKRANI -->
+    <section id="lobby-screen" class="glass-card rounded-3xl p-5 sm:p-7 space-y-5">
+      <div class="text-center space-y-1.5">
+        <span class="inline-block px-3 py-1 rounded-full text-[11px] font-extrabold bg-rose-500/15 text-rose-300 border border-rose-400/30">
+          UZAK MESAFE & CANLI ODA SENKRONU • ANA EKRAN UYUMLU
+        </span>
+        <h1 class="text-2xl sm:text-3xl font-black text-white">
+          İkinize Özel 4 Oyun Modu
+        </h1>
+        <p class="text-xs sm:text-sm text-fuchsia-100/75 max-w-xl mx-auto">
+          İsimlerinizi yazın, ortak bir <strong>Oda Kodu</strong> açın veya girin; cevaplarınızı kilitlediğinizde ikinizde <strong>aynı anda</strong> açılsın.
+        </p>
+      </div>
+
+      <!-- İsim ve Rol Alanları -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="rounded-2xl bg-black/30 border border-fuchsia-500/20 p-3.5">
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-rose-300 mb-1">
+            Senin Adın (Oyuncu 1)
+          </label>
+          <input
+            id="input-p1-name"
+            type="text"
+            maxlength="18"
+            value="Kadir"
+            class="w-full rounded-xl bg-slate-950/90 border border-fuchsia-500/30 px-3.5 py-2.5 text-sm font-bold text-white focus:outline-none focus:border-rose-400"
+          />
+        </div>
+
+        <div class="rounded-2xl bg-black/30 border border-fuchsia-500/20 p-3.5">
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-amber-300 mb-1">
+            Sevgilinin Adı (Oyuncu 2)
+          </label>
+          <input
+            id="input-p2-name"
+            type="text"
+            maxlength="18"
+            value="Canım"
+            class="w-full rounded-xl bg-slate-950/90 border border-fuchsia-500/30 px-3.5 py-2.5 text-sm font-bold text-white focus:outline-none focus:border-amber-400"
+          />
+        </div>
+      </div>
+
+      <!-- Oda Kodu Kurma / Katılma -->
+      <div class="rounded-2xl bg-gradient-to-r from-rose-950/50 via-fuchsia-950/50 to-indigo-950/50 border border-fuchsia-400/30 p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-fuchsia-200">
+            🔑 Ortak Oda Kodu
+          </span>
+          <span id="connection-mode-badge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30">
+            Demo Canlı Simülasyon Aktif
+          </span>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <input
+            id="input-room-code"
+            type="text"
+            maxlength="10"
+            placeholder="Örn: BIZIM7"
+            class="flex-1 rounded-xl bg-slate-950/90 border border-fuchsia-400/40 px-4 py-3 text-base font-black tracking-widest uppercase text-amber-300 focus:outline-none focus:border-amber-300"
+          />
+          <button
+            id="btn-random-code"
+            type="button"
+            class="px-4 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-bold text-slate-200 cursor-pointer"
+          >
+            🎲 Kod Üret
+          </button>
+          <button
+            id="btn-join-room"
+            type="button"
+            class="px-6 py-3 rounded-xl bg-gradient-to-r from-rose-500 to-fuchsia-600 hover:brightness-110 text-white font-black text-sm shadow-lg cursor-pointer"
+          >
+            Odaya Bağlan →
+          </button>
+        </div>
+
+        <p class="text-[11px] text-fuchsia-100/70">
+          İki farklı telefondan gerçek uzak mesafe bağlantı için sağ üstteki <strong>Canlı Bağlantı</strong> menüsünden Firebase Realtime Database bilgilerinizi girebilir; henüz kurmadıysanız hemen <strong>Demo Canlı Simülasyon</strong> ile iki oyuncunun eşzamanlı kilitlenme & açılma akışını test edebilirsiniz.
+        </p>
+      </div>
+
+      <!-- 4 OYUN MODU SEÇİM KARTLARI -->
+      <div class="space-y-2.5">
+        <div class="text-xs font-extrabold uppercase tracking-wider text-fuchsia-300">
+          4 Oyun Modundan Birini Seçin
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <button
+            type="button"
+            data-mode="know"
+            class="mode-card text-left rounded-2xl p-4 bg-black/35 hover:bg-fuchsia-950/50 border border-rose-400/30 transition cursor-pointer"
+          >
+            <div class="flex items-center justify-between">
+              <span class="text-lg">💘</span>
+              <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300">MOD 1</span>
+            </div>
+            <div class="mt-2 text-sm sm:text-base font-extrabold text-white">Beni Ne Kadar Tanıyorsun?</div>
+            <p class="mt-1 text-xs text-slate-300 leading-relaxed">
+              Birbirinizle ilgili sorular ve özel anılar; cevabı kilitleyin, ikiniz seçince aynı anda görün!
+            </p>
+          </button>
+
+          <button
+            type="button"
+            data-mode="riddle"
+            class="mode-card text-left rounded-2xl p-4 bg-black/35 hover:bg-fuchsia-950/50 border border-amber-400/30 transition cursor-pointer"
+          >
+            <div class="flex items-center justify-between">
+              <span class="text-lg">🧩</span>
+              <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300">MOD 2</span>
+            </div>
+            <div class="mt-2 text-sm sm:text-base font-extrabold text-white">Sıra Sende (Bilmece & Tahmin)</div>
+            <p class="mt-1 text-xs text-slate-300 leading-relaxed">
+              Sıralı bilmeceler ve "hangisi daha fazla/eski?" tahminleriyle serinizi büyütün.
+            </p>
+          </button>
+
+          <button
+            type="button"
+            data-mode="reflex"
+            class="mode-card text-left rounded-2xl p-4 bg-black/35 hover:bg-fuchsia-950/50 border border-sky-400/30 transition cursor-pointer"
+          >
+            <div class="flex items-center justify-between">
+              <span class="text-lg">⚡</span>
+              <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300">MOD 3</span>
+            </div>
+            <div class="mt-2 text-sm sm:text-base font-extrabold text-white">İki Kişilik Refleks Kapışması</div>
+            <p class="mt-1 text-xs text-slate-300 leading-relaxed">
+              Eşzamanlı yeşil/altın sinyal geldiğinde ilk basan turu alır; erken basana faul!
+            </p>
+          </button>
+
+          <button
+            type="button"
+            data-mode="harmony"
+            class="mode-card text-left rounded-2xl p-4 bg-black/35 hover:bg-fuchsia-950/50 border border-emerald-400/30 transition cursor-pointer"
+          >
+            <div class="flex items-center justify-between">
+              <span class="text-lg">✨</span>
+              <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300">MOD 4</span>
+            </div>
+            <div class="mt-2 text-sm sm:text-base font-extrabold text-white">Senaryo & Uyum Testi</div>
+            <p class="mt-1 text-xs text-slate-300 leading-relaxed">
+              Tatlı ve komik senaryolarda ikiniz ayrı seçin; aynı şıkta buluşunca Uyum bonusu kazanın!
+            </p>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. AKTİF OYUN SAHNESİ -->
+    <section id="arena-screen" class="hidden glass-card rounded-3xl p-4 sm:p-6 space-y-4">
+      <!-- Arena Üst Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-fuchsia-500/20">
+        <div>
+          <span id="arena-mode-badge" class="text-[11px] font-extrabold uppercase tracking-wider text-rose-300">MOD</span>
+          <h2 id="arena-title" class="text-base sm:text-xl font-black text-white">Oyun Başlığı</h2>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <div class="px-3 py-1.5 rounded-xl bg-black/40 border border-fuchsia-500/25 text-xs font-extrabold">
+            <span id="arena-p1-label" class="text-rose-300">Kadir</span>: <span id="arena-p1-score" class="text-white">0</span>
+            <span class="mx-1 text-fuchsia-400">|</span>
+            <span id="arena-p2-label" class="text-amber-300">Canım</span>: <span id="arena-p2-score" class="text-white">0</span>
+          </div>
+
+          <button
+            id="btn-back-lobby"
+            type="button"
+            class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-bold text-slate-200 cursor-pointer"
+          >
+            Mod Değiştir
+          </button>
+        </div>
+      </div>
+
+      <!-- Canlı Kilit Durumu Bandı (Mod 1, 2, 4) -->
+      <div id="lock-status-strip" class="grid grid-cols-2 gap-2.5 text-xs">
+        <div id="p1-lock-card" class="rounded-2xl bg-black/35 border border-slate-800 p-3 flex items-center justify-between">
+          <span id="p1-lock-name" class="font-bold text-rose-300 truncate">Kadir</span>
+          <span id="p1-lock-state" class="font-extrabold text-slate-400">Seçiyor...</span>
+        </div>
+        <div id="p2-lock-card" class="rounded-2xl bg-black/35 border border-slate-800 p-3 flex items-center justify-between">
+          <span id="p2-lock-name" class="font-bold text-amber-300 truncate">Canım</span>
+          <span id="p2-lock-state" class="font-extrabold text-slate-400">Seçiyor...</span>
+        </div>
+      </div>
+
+      <!-- SORU / SENARYO / BİLMECE ALANI (MOD 1, 2, 4) -->
+      <div id="question-mode-box" class="space-y-4">
+        <div class="rounded-2xl bg-gradient-to-br from-fuchsia-950/60 to-slate-950/80 border border-fuchsia-400/30 p-4 sm:p-6 text-center">
+          <div id="turn-or-meta-tag" class="text-[11px] font-extrabold uppercase tracking-wider text-amber-300 mb-1.5">
+            TUR 1
+          </div>
+          <p id="arena-prompt-text" class="text-base sm:text-xl font-bold text-white leading-snug">
+            Soru yükleniyor...
+          </p>
+        </div>
+
+        <!-- 4 Seçenek -->
+        <div id="arena-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+
+        <!-- Eşzamanlı Açılış Sonuç Kartı -->
+        <div id="reveal-banner" class="hidden rounded-2xl bg-emerald-950/50 border border-emerald-400/40 p-4 space-y-2">
+          <div id="reveal-headline" class="text-sm sm:text-base font-black text-emerald-300">Sonuç Açıklandı!</div>
+          <p id="reveal-detail" class="text-xs sm:text-sm text-slate-100 leading-relaxed"></p>
+          <div class="pt-2 flex flex-wrap items-center justify-between gap-2">
+            <span id="sweet-task-note" class="text-xs italic text-amber-200"></span>
+            <button
+              id="btn-next-round"
+              type="button"
+              class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:brightness-110 text-white font-extrabold text-xs sm:text-sm cursor-pointer"
+            >
+              Sonraki Tur →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- İKİ KİŞİLİK REFLEKS KAPIŞMASI ALANI (MOD 3) -->
+      <div id="reflex-mode-box" class="hidden space-y-3">
+        <div class="text-center text-xs sm:text-sm text-fuchsia-100/85">
+          Ekran <strong>ALTIN / YEŞİL ("ŞİMDİ BAS!")</strong> rengine döndüğünde kendi tarafındaki butona ilk basan puanı alır!
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <button
+            id="reflex-pad-p1"
+            type="button"
+            class="reflex-pad h-36 sm:h-44 rounded-3xl bg-rose-950/75 border-2 border-rose-400/50 flex flex-col items-center justify-center gap-1 cursor-pointer"
+          >
+            <span id="reflex-p1-title" class="text-lg font-black text-rose-200">Kadir</span>
+            <span id="reflex-p1-sub" class="text-xs font-bold text-rose-300/80">Sinyali Bekle...</span>
+          </button>
+
+          <button
+            id="reflex-pad-p2"
+            type="button"
+            class="reflex-pad h-36 sm:h-44 rounded-3xl bg-amber-950/75 border-2 border-amber-400/50 flex flex-col items-center justify-center gap-1 cursor-pointer"
+          >
+            <span id="reflex-p2-title" class="text-lg font-black text-amber-200">Canım</span>
+            <span id="reflex-p2-sub" class="text-xs font-bold text-amber-300/80">Sinyali Bekle...</span>
+          </button>
+        </div>
+
+        <div id="reflex-result-box" class="rounded-2xl bg-black/40 border border-fuchsia-500/25 p-3.5 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+          <span id="reflex-status-msg" class="font-bold text-fuchsia-200">Tur hazırlanıyor...</span>
+          <button
+            id="btn-reflex-next"
+            type="button"
+            class="px-4 py-2 rounded-xl bg-fuchsia-600 hover:bg-fuchsia-500 text-white font-extrabold text-xs cursor-pointer"
+          >
+            Yeni Refleks Turu
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ÖZEL SORU EKLEME MODALI -->
+  <div id="custom-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card w-full max-w-lg rounded-3xl p-5 sm:p-6 space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-fuchsia-500/20 pb-3">
+        <h3 class="text-base sm:text-lg font-black text-rose-300">✍️ İkinize Özel Soru Ekle</h3>
+        <button id="btn-close-custom" type="button" class="text-slate-400 hover:text-white font-bold px-2 cursor-pointer">✕</button>
+      </div>
+
+      <div class="space-y-3 text-xs sm:text-sm">
+        <div>
+          <label class="block text-xs font-bold text-fuchsia-200 mb-1">Mod</label>
+          <select id="custom-mode" class="w-full rounded-xl bg-slate-950 border border-fuchsia-500/30 px-3 py-2.5 text-white">
+            <option value="know">Beni Ne Kadar Tanıyorsun?</option>
+            <option value="riddle">Sıra Sende (Bilmece & Tahmin)</option>
+            <option value="harmony">Senaryo & Uyum Testi</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-fuchsia-200 mb-1">Soru / Senaryo Metni</label>
+          <input
+            id="custom-q"
+            type="text"
+            placeholder="Örn: En sevdiğim tatlı hangisi?"
+            class="w-full rounded-xl bg-slate-950 border border-fuchsia-500/30 px-3.5 py-2.5 text-white"
+          />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <input id="custom-opt-0" type="text" placeholder="1. Seçenek" class="rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-white text-xs" />
+          <input id="custom-opt-1" type="text" placeholder="2. Seçenek" class="rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-white text-xs" />
+          <input id="custom-opt-2" type="text" placeholder="3. Seçenek" class="rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-white text-xs" />
+          <input id="custom-opt-3" type="text" placeholder="4. Seçenek" class="rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-white text-xs" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-amber-300 mb-1">Doğru / Referans Seçenek (Uyum modunda opsiyonel)</label>
+          <select id="custom-ans" class="w-full rounded-xl bg-slate-950 border border-fuchsia-500/30 px-3 py-2.5 text-white text-xs">
+            <option value="0">1. Seçenek</option>
+            <option value="1">2. Seçenek</option>
+            <option value="2">3. Seçenek</option>
+            <option value="3">4. Seçenek</option>
+          </select>
+        </div>
+
+        <div id="custom-msg" class="text-xs font-bold text-emerald-400 min-h-[16px]"></div>
+
+        <button
+          id="btn-save-custom"
+          type="button"
+          class="w-full py-3 rounded-xl bg-gradient-to-r from-rose-500 to-fuchsia-600 text-white font-black text-sm cursor-pointer"
+        >
+          💾 Soruyu Kaydet
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- UZAK MESAFE CANLI BAĞLANTI (FIREBASE REALTIME DB) AYAR MODALI -->
+  <div id="sync-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card w-full max-w-lg rounded-3xl p-5 sm:p-6 space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-fuchsia-500/20 pb-3">
+        <h3 class="text-base sm:text-lg font-black text-rose-300">📡 Uzak Mesafe Canlı Bağlantı</h3>
+        <button id="btn-close-sync" type="button" class="text-slate-400 hover:text-white font-bold px-2 cursor-pointer">✕</button>
+      </div>
+
+      <p class="text-xs text-slate-300 leading-relaxed">
+        İki farklı telefondan gerçek uzak mesafe eşleşme için ücretsiz bir <strong>Firebase Realtime Database</strong> projesinin <code class="text-amber-300">databaseURL</code> adresini (ve isteğe bağlı <code class="text-amber-300">apiKey</code>) girin. Boş bırakılırsa oyun <strong>Demo Canlı Simülasyon</strong> ile iki oyuncunun eşzamanlı kilitlenme & açılma akışını hemen çalıştırır.
+      </p>
+
+      <div class="space-y-3 text-xs">
+        <div>
+          <label class="block font-bold text-fuchsia-200 mb-1">Realtime Database URL</label>
+          <input
+            id="fb-db-url"
+            type="text"
+            placeholder="https://projeniz-default-rtdb.firebaseio.com"
+            class="w-full rounded-xl bg-slate-950 border border-fuchsia-500/30 px-3.5 py-2.5 text-white"
+          />
+        </div>
+        <div>
+          <label class="block font-bold text-fuchsia-200 mb-1">Web API Key (İsteğe bağlı)</label>
+          <input
+            id="fb-api-key"
+            type="text"
+            placeholder="AIzaSy..."
+            class="w-full rounded-xl bg-slate-950 border border-fuchsia-500/30 px-3.5 py-2.5 text-white"
+          />
+        </div>
+
+        <div id="sync-status-msg" class="text-xs font-bold text-emerald-400 min-h-[16px]"></div>
+
+        <div class="flex items-center justify-between gap-2 pt-1">
+          <button
+            id="btn-clear-fb"
+            type="button"
+            class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold cursor-pointer"
+          >
+            Simülasyona Dön
+          </button>
+          <button
+            id="btn-save-fb"
+            type="button"
+            class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black cursor-pointer"
+          >
+            Bağlantıyı Kaydet ve Bağlan
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. YUMUŞAK WEB AUDIO SES MOTORU (HARİCİ DOSYA GEREKTİRMEZ)
+    // =========================================================================
+    const SoftAudio = (() => {
+      let ctx = null;
+      let muted = false;
+
+      function ensureCtx() {
+        if (muted) return null;
+        if (!ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) ctx = new AC();
+        }
+        if (ctx && ctx.state === 'suspended') {
+          ctx.resume().catch(() => {});
+        }
+        return ctx;
+      }
+
+      function playChime(freq = 523.25, dur = 0.22, type = 'sine', vol = 0.06, delay = 0) {
+        const c = ensureCtx();
+        if (!c) return;
+        try {
+          const t = c.currentTime + delay;
+          const osc = c.createOscillator();
+          const g = c.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, t);
+          g.gain.setValueAtTime(0.0001, t);
+          g.gain.exponentialRampToValueAtTime(vol, t + 0.02);
+          g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+          osc.connect(g);
+          g.connect(c.destination);
+          osc.start(t);
+          osc.stop(t + dur + 0.03);
+        } catch (e) {}
+      }
+
+      return {
+        lock() { playChime(440, 0.16, 'triangle', 0.06); },
+        reveal(matched = true) {
+          if (matched) {
+            playChime(523.25, 0.2, 'triangle', 0.07, 0);
+            playChime(659.25, 0.25, 'sine', 0.07, 0.1);
+            playChime(783.99, 0.35, 'triangle', 0.07, 0.2);
+          } else {
+            playChime(392.0, 0.22, 'sine', 0.06, 0);
+            playChime(329.63, 0.28, 'triangle', 0.05, 0.12);
+          }
+        },
+        signal() { playChime(880, 0.18, 'sine', 0.08); },
+        toggleMute() {
+          muted = !muted;
+          if (!muted) playChime(587.33, 0.14, 'sine', 0.05);
+          return muted;
+        },
+        isMuted() { return muted; }
+      };
+    })();
+
+    // =========================================================================
+    // 2. BAŞLANGIÇ SORU VERİTABANI (4 MOD İÇİN HAZIR İÇERİK + ÖZEL SORU DESTEĞİ)
+    // =========================================================================
+    const DEFAULT_QUESTIONS = {
+      know: [
+        { q: 'Birlikte plan yaparken hangisi daha çok içimizi ısıtır?', options: ['Sürpriz bir kahve/tatlı', 'Uzun uzun sohbet yürüyüşü', 'Film/dizi maratonu', 'Hafta sonu kaçamağı'], answer: 1 },
+        { q: 'Moralimiz biraz düştüğünde en iyi ne iyi gelir?', options: ['Komik bir video/şaka', 'Sessizce sarılmak', 'Güzel bir yemek', 'Kısa bir mola'], answer: 1 },
+        { q: 'Tatil hayalimizde ilk akla gelen yer hangisi?', options: ['Deniz kenarı & gün batımı', 'Dağ evi & doğa', 'Yeni bir şehir keşfi', 'Sıcak bir kahve köşesi'], answer: 0 },
+        { q: 'Günün sonunda en keyifli an hangisidir?', options: ['Günün dedikodusu & gülüşmeler', 'Beraber bir şeyler atıştırmak', 'Yarınki planları kurmak', 'Huzurlu bir sessizlik'], answer: 0 }
+      ],
+      riddle: [
+        { q: 'Ben giderim o gider, arkamda tıkır tıkır ses eder. Nedir?', options: ['Saat', 'Gölge', 'Rüzgar', 'Ayakkabı'], answer: 3 },
+        { q: 'Dünyada deniz suyunun ortalama tuzluluk oranı hangisine daha yakındır?', options: ['%0.5', '%3.5', '%15', '%30'], answer: 1 },
+        { q: 'Hangisi Everest Dağı\'ndan daha yüksektir?', options: ['K2 Dağı', 'Kilimanjaro', 'Mauna Kea (tabandan zirveye)', 'Mont Blanc'], answer: 2 },
+        { q: 'Bir gün içinde Dünya kendi ekseni etrafında yaklaşık kaç derece döner?', options: ['180°', '360°', '90°', '720°'], answer: 1 }
+      ],
+      harmony: [
+        { q: 'Yağmur aniden bastırdı, şemsiye yok! Ne yapalım?', options: ['Islana ıslana gülerek yürüyelim', 'En yakın kafeye sığınıp çay içelim', 'Koşarak saçak altına kaçalım', 'Yağmurun dinmesini bekleyelim'], answer: 1 },
+        { q: 'Hiç plan yokken boş bir cumartesi akşamımız var; nasıl değerlendirelim?', options: ['Yeni bir tarif deneyelim', 'Eski fotoğraflara ve anılara bakalım', 'Açık havada yürüyüşe çıkalım', 'Oyun gecesi yapalım'], answer: 3 },
+        { q: 'Uzun bir yola çıkıyoruz; çalmaya başlayan ilk şarkı/mod ne olsun?', options: ['Neşeli hareketli parçalar', 'Sakin akustik & romantik', 'Efsane nostalji şarkılar', 'Sohbet / podcast'], answer: 0 },
+        { q: 'İkimiz için küçük bir ödül seçsek hangisi olsun?', options: ['Tatlı kaçamağı', 'Sürpriz küçük hediye', 'Birlikte fotoğraf çekimi', 'İkinci tur oyun'], answer: 0 }
+      ]
+    };
+
+    const SWEET_NOTES = [
+      'Tatlı Not: Kaybeden taraf bir sonraki kahveyi veya tatlıyı ısmarlar ☕🍰',
+      'Tatlı Not: Kazanan taraf 10 saniyelik "istek hakkı" kazandı ✨',
+      'Tatlı Not: Berabere veya tam uyum! Günün en güzel gülümsemesi sizinki 😊',
+      'Tatlı Not: Birbirinize en sevdiğiniz anıyı anlatma vakti 💞'
+    ];
+
+    const STORAGE_KEY = 'bizim_oyun_couple_state_v1';
+
+    function loadSavedState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function persistState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          p1Name: appState.p1Name,
+          p2Name: appState.p2Name,
+          roomCode: appState.roomCode,
+          scores: appState.scores,
+          customQuestions: appState.customQuestions,
+          fbConfig: appState.fbConfig
+        }));
+      } catch (e) {}
+    }
+
+    const saved = loadSavedState();
+
+    const appState = {
+      p1Name: saved?.p1Name || 'Kadir',
+      p2Name: saved?.p2Name || 'Canım',
+      roomCode: saved?.roomCode || 'BIZIM7',
+      activeMode: 'know',
+      roundIndex: 0,
+      scores: saved?.scores || { p1: 0, p2: 0 },
+      customQuestions: saved?.customQuestions || { know: [], riddle: [], harmony: [] },
+      fbConfig: saved?.fbConfig || { dbUrl: '', apiKey: '' },
+      // Canlı Oda Kilit Durumu: null veya 0..3
+      p1Choice: null,
+      p2Choice: null,
+      revealed: false,
+      // Refleks modu durumu
+      reflexPhase: 'waiting', // 'waiting' | 'go' | 'done'
+      reflexTimer: null,
+      reflexGoAt: 0
+    };
+
+    // =========================================================================
+    // 3. CANLI ODA SENKRONU (FIREBASE REALTIME REST + SİMÜLASYON YEDEĞİ)
+    // =========================================================================
+    let pollHandle = null;
+
+    function isFirebaseConfigured() {
+      return Boolean(appState.fbConfig && appState.fbConfig.dbUrl && appState.fbConfig.dbUrl.trim().startsWith('https://'));
+    }
+
+    function getRoomEndpoint() {
+      const base = appState.fbConfig.dbUrl.trim().replace(/\/+$/, '');
+      const cleanRoom = encodeURIComponent(appState.roomCode.toUpperCase());
+      const authParam = appState.fbConfig.apiKey ? `?auth=${encodeURIComponent(appState.fbConfig.apiKey.trim())}` : '';
+      return `${base}/rooms/${cleanRoom}.json${authParam}`;
+    }
+
+    async function pushRoomSync() {
+      persistState();
+      if (!isFirebaseConfigured()) return;
+      try {
+        await fetch(getRoomEndpoint(), {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            mode: appState.activeMode,
+            roundIndex: appState.roundIndex,
+            p1Choice: appState.p1Choice,
+            p2Choice: appState.p2Choice,
+            scores: appState.scores,
+            updatedAt: Date.now()
+          })
+        });
+      } catch (e) {}
+    }
+
+    async function pullRoomSync() {
+      if (!isFirebaseConfigured()) return;
+      try {
+        const res = await fetch(getRoomEndpoint());
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!data) return;
+
+        let changed = false;
+        if (data.mode && data.mode !== appState.activeMode && data.mode !== 'reflex') {
+          appState.activeMode = data.mode;
+          changed = true;
+        }
+        if (typeof data.roundIndex === 'number' && data.roundIndex !== appState.roundIndex) {
+          appState.roundIndex = data.roundIndex;
+          appState.p1Choice = null;
+          appState.p2Choice = null;
+          appState.revealed = false;
+          changed = true;
+        }
+        if (data.p1Choice !== appState.p1Choice || data.p2Choice !== appState.p2Choice) {
+          appState.p1Choice = data.p1Choice ?? null;
+          appState.p2Choice = data.p2Choice ?? null;
+          changed = true;
+        }
+        if (data.scores && (data.scores.p1 !== appState.scores.p1 || data.scores.p2 !== appState.scores.p2)) {
+          appState.scores = { p1: Number(data.scores.p1) || 0, p2: Number(data.scores.p2) || 0 };
+          changed = true;
+        }
+
+        if (changed && !document.getElementById('arena-screen').classList.contains('hidden')) {
+          renderQuestionArena();
+          if (appState.p1Choice !== null && appState.p2Choice !== null && !appState.revealed) {
+            revealChoices();
+          }
+        }
+      } catch (e) {}
+    }
+
+    // Simülasyon modunda karşı tarafın (Sevgilim) birkaç saniye içinde kendi cevabını kilitlemesi
+    function scheduleDemoPartnerLock() {
+      if (isFirebaseConfigured()) return;
+      if (appState.p2Choice !== null || appState.revealed) return;
+
+      const list = getQuestionsForMode(appState.activeMode);
+      const qObj = list[appState.roundIndex % list.length];
+
+      setTimeout(() => {
+        if (appState.p2Choice !== null || appState.revealed) return;
+        if (document.getElementById('arena-screen').classList.contains('hidden')) return;
+        // %60 ihtimalle doğru/uyumlu şık, %40 ihtimalle başka şık seçer
+        const pick = Math.random() < 0.6 ? qObj.answer : Math.floor(Math.random() * 4);
+        appState.p2Choice = pick;
+        SoftAudio.lock();
+        updateLockCards();
+
+        if (appState.p1Choice !== null) {
+          revealChoices();
+        }
+      }, 1500);
+    }
+
+    // =========================================================================
+    // 4. SORU SEÇİMİ, KİLİTLEME VE EŞZAMANLI AÇILMA MANTIĞI
+    // =========================================================================
+    function getQuestionsForMode(mode) {
+      const base = DEFAULT_QUESTIONS[mode] || [];
+      const custom = appState.customQuestions[mode] || [];
+      return [...custom, ...base];
+    }
+
+    function updateHeaderAndScores() {
+      const modeNames = {
+        know: 'Beni Ne Kadar Tanıyorsun?',
+        riddle: 'Sıra Sende',
+        reflex: 'İki Kişilik Refleks',
+        harmony: 'Senaryo & Uyum'
+      };
+      const syncLabel = isFirebaseConfigured() ? 'Canlı Firebase Oda' : 'Demo Canlı Simülasyon';
+      document.getElementById('header-room-status').textContent =
+        `Oda: ${appState.roomCode} • ${syncLabel}`;
+
+      document.getElementById('connection-mode-badge').textContent =
+        isFirebaseConfigured() ? 'Canlı Bulut Oda Aktif' : 'Demo Canlı Simülasyon Aktif';
+
+      document.getElementById('hud-p1-name').textContent = appState.p1Name;
+      document.getElementById('hud-p2-name').textContent = appState.p2Name;
+      document.getElementById('hud-p1-score').textContent = appState.scores.p1;
+      document.getElementById('hud-p2-score').textContent = appState.scores.p2;
+
+      document.getElementById('arena-p1-label').textContent = appState.p1Name;
+      document.getElementById('arena-p2-label').textContent = appState.p2Name;
+      document.getElementById('arena-p1-score').textContent = appState.scores.p1;
+      document.getElementById('arena-p2-score').textContent = appState.scores.p2;
+
+      document.getElementById('arena-mode-badge').textContent = `ODA: ${appState.roomCode}`;
+      document.getElementById('arena-title').textContent = modeNames[appState.activeMode] || 'Oyun';
+    }
+
+    function updateLockCards() {
+      document.getElementById('p1-lock-name').textContent = appState.p1Name;
+      document.getElementById('p2-lock-name').textContent = appState.p2Name;
+
+      const p1State = document.getElementById('p1-lock-state');
+      const p2State = document.getElementById('p2-lock-state');
+      const p1Card = document.getElementById('p1-lock-card');
+      const p2Card = document.getElementById('p2-lock-card');
+
+      if (appState.p1Choice !== null) {
+        p1State.textContent = appState.revealed ? `${['A', 'B', 'C', 'D'][appState.p1Choice]} Seçti` : '🔒 Kilitlendi';
+        p1State.className = 'font-extrabold text-amber-300';
+        p1Card.className = 'rounded-2xl bg-amber-500/10 border border-amber-400/50 p-3 flex items-center justify-between';
+      } else {
+        p1State.textContent = 'Seçiyor...';
+        p1State.className = 'font-extrabold text-slate-400';
+        p1Card.className = 'rounded-2xl bg-black/35 border border-slate-800 p-3 flex items-center justify-between';
+      }
+
+      if (appState.p2Choice !== null) {
+        p2State.textContent = appState.revealed ? `${['A', 'B', 'C', 'D'][appState.p2Choice]} Seçti` : '🔒 Kilitlendi';
+        p2State.className = 'font-extrabold text-amber-300';
+        p2Card.className = 'rounded-2xl bg-amber-500/10 border border-amber-400/50 p-3 flex items-center justify-between';
+      } else {
+        p2State.textContent = isFirebaseConfigured() ? 'Bekleniyor...' : 'Düşünüyor...';
+        p2State.className = 'font-extrabold text-slate-400';
+        p2Card.className = 'rounded-2xl bg-black/35 border border-slate-800 p-3 flex items-center justify-between';
+      }
+    }
+
+    function renderQuestionArena() {
+      updateHeaderAndScores();
+      document.getElementById('question-mode-box').classList.remove('hidden');
+      document.getElementById('reflex-mode-box').classList.add('hidden');
+      document.getElementById('lock-status-strip').classList.remove('hidden');
+      document.getElementById('reveal-banner').classList.add('hidden');
+
+      const list = getQuestionsForMode(appState.activeMode);
+      const qObj = list[appState.roundIndex % list.length];
+
+      const turnStarter = appState.roundIndex % 2 === 0 ? appState.p1Name : appState.p2Name;
+      document.getElementById('turn-or-meta-tag').textContent =
+        appState.activeMode === 'riddle'
+          ? `TUR ${appState.roundIndex + 1} • SIRA: ${turnStarter}`
+          : `TUR ${appState.roundIndex + 1} • EŞZAMANLI KİLİTLEME`;
+
+      document.getElementById('arena-prompt-text').textContent = qObj.q;
+
+      const optionsContainer = document.getElementById('arena-options');
+      optionsContainer.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D'];
+
+      qObj.options.forEach((optText, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.disabled = appState.p1Choice !== null || appState.revealed;
+        btn.className = 'option-btn rounded-2xl p-4 text-left flex items-center gap-3 cursor-pointer disabled:cursor-default';
+
+        if (appState.p1Choice === idx) {
+          btn.classList.add('locked-choice');
+        }
+
+        if (appState.revealed) {
+          btn.classList.remove('locked-choice');
+          if (appState.activeMode === 'harmony') {
+            if (appState.p1Choice === idx && appState.p2Choice === idx) {
+              btn.classList.add('reveal-win');
+            } else {
+              btn.classList.add('reveal-miss');
+            }
+          } else {
+            if (idx === qObj.answer) {
+              btn.classList.add('reveal-win');
+            } else {
+              btn.classList.add('reveal-miss');
+            }
+          }
+        }
+
+        btn.innerHTML = `
+          <span class="w-8 h-8 rounded-xl bg-fuchsia-950 border border-fuchsia-400/40 flex items-center justify-center font-black text-xs text-amber-300 flex-shrink-0">
+            ${letters[idx]}
+          </span>
+          <span class="text-xs sm:text-sm font-bold text-white leading-snug">${optText}</span>
+        `;
+
+        btn.addEventListener('click', () => handleSelectOption(idx));
+        optionsContainer.appendChild(btn);
+      });
+
+      updateLockCards();
+    }
+
+    function handleSelectOption(idx) {
+      if (appState.p1Choice !== null || appState.revealed) return;
+      appState.p1Choice = idx;
+      SoftAudio.lock();
+      renderQuestionArena();
+      pushRoomSync();
+
+      if (appState.p2Choice !== null) {
+        revealChoices();
+      } else {
+        scheduleDemoPartnerLock();
+      }
+    }
+
+    function revealChoices() {
+      if (appState.revealed) return;
+      appState.revealed = true;
+
+      const list = getQuestionsForMode(appState.activeMode);
+      const qObj = list[appState.roundIndex % list.length];
+      const letters = ['A', 'B', 'C', 'D'];
+
+      const headlineEl = document.getElementById('reveal-headline');
+      const detailEl = document.getElementById('reveal-detail');
+      const noteEl = document.getElementById('sweet-task-note');
+
+      if (appState.activeMode === 'harmony') {
+        const matched = appState.p1Choice === appState.p2Choice;
+        if (matched) {
+          appState.scores.p1 += 10;
+          appState.scores.p2 += 10;
+          SoftAudio.reveal(true);
+          headlineEl.textContent = '✨ TAM UYUM! İkiniz de aynı şeyi seçtiniz (+10 Ortak Puan)';
+          detailEl.textContent = `İkiniz de "${letters[appState.p1Choice]}: ${qObj.options[appState.p1Choice]}" seçeneğinde buluştunuz!`;
+        } else {
+          SoftAudio.reveal(false);
+          headlineEl.textContent = '🎭 Farklı Tercihler! Sohbet Zamanı';
+          detailEl.textContent = `${appState.p1Name} "${letters[appState.p1Choice]}" dedi, ${appState.p2Name} ise "${letters[appState.p2Choice]}" seçti.`;
+        }
+      } else {
+        const p1Correct = appState.p1Choice === qObj.answer;
+        const p2Correct = appState.p2Choice === qObj.answer;
+        if (p1Correct) appState.scores.p1 += 10;
+        if (p2Correct) appState.scores.p2 += 10;
+        SoftAudio.reveal(p1Correct || p2Correct);
+
+        headlineEl.textContent = `Doğru Cevap: ${letters[qObj.answer]} (${qObj.options[qObj.answer]})`;
+        detailEl.textContent =
+          `${appState.p1Name}: ${letters[appState.p1Choice]} (${p1Correct ? '+10 puan ✓' : 'bilemedi'}) • ` +
+          `${appState.p2Name}: ${letters[appState.p2Choice]} (${p2Correct ? '+10 puan ✓' : 'bilemedi'})`;
+      }
+
+      noteEl.textContent = SWEET_NOTES[appState.roundIndex % SWEET_NOTES.length];
+      document.getElementById('reveal-banner').classList.remove('hidden');
+      renderQuestionArena();
+      document.getElementById('reveal-banner').classList.remove('hidden');
+      pushRoomSync();
+    }
+
+    document.getElementById('btn-next-round').addEventListener('click', () => {
+      appState.roundIndex += 1;
+      appState.p1Choice = null;
+      appState.p2Choice = null;
+      appState.revealed = false;
+      renderQuestionArena();
+      pushRoomSync();
+      scheduleDemoPartnerLock();
+    });
+
+    // =========================================================================
+    // 5. MOD 3: İKİ KİŞİLİK REFLEKS KAPIŞMASI
+    // =========================================================================
+    const padP1 = document.getElementById('reflex-pad-p1');
+    const padP2 = document.getElementById('reflex-pad-p2');
+
+    function startReflexRound() {
+      if (appState.reflexTimer) clearTimeout(appState.reflexTimer);
+      appState.reflexPhase = 'waiting';
+      appState.reflexGoAt = 0;
+
+      document.getElementById('reflex-p1-title').textContent = appState.p1Name;
+      document.getElementById('reflex-p2-title').textContent = appState.p2Name;
+      document.getElementById('reflex-p1-sub').textContent = 'Bekle... Erken basma!';
+      document.getElementById('reflex-p2-sub').textContent = 'Bekle... Erken basma!';
+      document.getElementById('reflex-status-msg').textContent = 'Sinyal bekleniyor... Hazır olun!';
+
+      padP1.className = 'reflex-pad h-36 sm:h-44 rounded-3xl bg-rose-950/75 border-2 border-rose-400/50 flex flex-col items-center justify-center gap-1 cursor-pointer';
+      padP2.className = 'reflex-pad h-36 sm:h-44 rounded-3xl bg-amber-950/75 border-2 border-amber-400/50 flex flex-col items-center justify-center gap-1 cursor-pointer';
+
+      const delayMs = 1300 + Math.floor(Math.random() * 2400);
+      appState.reflexTimer = setTimeout(() => {
+        if (appState.reflexPhase !== 'waiting') return;
+        appState.reflexPhase = 'go';
+        appState.reflexGoAt = performance.now();
+        SoftAudio.signal();
+
+        document.getElementById('reflex-status-msg').textContent = '⚡ ŞİMDİ BAS! İlk basan +10 puan alır!';
+        document.getElementById('reflex-p1-sub').textContent = 'ŞİMDİ BAS!';
+        document.getElementById('reflex-p2-sub').textContent = 'ŞİMDİ BAS!';
+
+        padP1.className = 'reflex-pad h-36 sm:h-44 rounded-3xl bg-emerald-600 border-2 border-emerald-200 flex flex-col items-center justify-center gap-1 cursor-pointer shadow-lg shadow-emerald-500/30';
+        padP2.className = 'reflex-pad h-36 sm:h-44 rounded-3xl bg-emerald-600 border-2 border-emerald-200 flex flex-col items-center justify-center gap-1 cursor-pointer shadow-lg shadow-emerald-500/30';
+      }, delayMs);
+    }
+
+    function handleReflexTap(who) {
+      if (appState.reflexPhase === 'done') return;
+
+      if (appState.reflexPhase === 'waiting') {
+        if (appState.reflexTimer) clearTimeout(appState.reflexTimer);
+        appState.reflexPhase = 'done';
+        SoftAudio.reveal(false);
+        if (who === 'p1') {
+          appState.scores.p2 += 5;
+          document.getElementById('reflex-status-msg').textContent = `Faul! ${appState.p1Name} erken bastı; ${appState.p2Name} +5 puan kazandı.`;
+        } else {
+          appState.scores.p1 += 5;
+          document.getElementById('reflex-status-msg').textContent = `Faul! ${appState.p2Name} erken bastı; ${appState.p1Name} +5 puan kazandı.`;
+        }
+        updateHeaderAndScores();
+        persistState();
+        return;
+      }
+
+      if (appState.reflexPhase === 'go') {
+        appState.reflexPhase = 'done';
+        const ms = Math.max(1, Math.round(performance.now() - appState.reflexGoAt));
+        SoftAudio.reveal(true);
+        if (who === 'p1') {
+          appState.scores.p1 += 10;
+          document.getElementById('reflex-status-msg').textContent = `🏆 ${appState.p1Name} ${ms} ms ile önce bastı! (+10 puan)`;
+        } else {
+          appState.scores.p2 += 10;
+          document.getElementById('reflex-status-msg').textContent = `🏆 ${appState.p2Name} ${ms} ms ile önce bastı! (+10 puan)`;
+        }
+        updateHeaderAndScores();
+        persistState();
+      }
+    }
+
+    padP1.addEventListener('click', () => handleReflexTap('p1'));
+    padP2.addEventListener('click', () => handleReflexTap('p2'));
+    document.getElementById('btn-reflex-next').addEventListener('click', startReflexRound);
+
+    // =========================================================================
+    // 6. EKRAN GEÇİŞLERİ, ODA YÖNETİMİ, ÖZEL SORU VE BAĞLANTI AYARLARI
+    // =========================================================================
+    function enterMode(mode) {
+      appState.activeMode = mode;
+      appState.roundIndex = 0;
+      appState.p1Choice = null;
+      appState.p2Choice = null;
+      appState.revealed = false;
+
+      document.getElementById('lobby-screen').classList.add('hidden');
+      document.getElementById('arena-screen').classList.remove('hidden');
+
+      if (mode === 'reflex') {
+        document.getElementById('question-mode-box').classList.add('hidden');
+        document.getElementById('lock-status-strip').classList.add('hidden');
+        document.getElementById('reflex-mode-box').classList.remove('hidden');
+        updateHeaderAndScores();
+        startReflexRound();
+      } else {
+        renderQuestionArena();
+        pushRoomSync();
+        scheduleDemoPartnerLock();
+      }
+    }
+
+    document.querySelectorAll('.mode-card').forEach((card) => {
+      card.addEventListener('click', () => {
+        appState.p1Name = (document.getElementById('input-p1-name').value || 'Kadir').trim();
+        appState.p2Name = (document.getElementById('input-p2-name').value || 'Canım').trim();
+        const code = (document.getElementById('input-room-code').value || appState.roomCode).trim().toUpperCase();
+        appState.roomCode = code || 'BIZIM7';
+        persistState();
+        enterMode(card.getAttribute('data-mode'));
+      });
+    });
+
+    document.getElementById('btn-back-lobby').addEventListener('click', () => {
+      if (appState.reflexTimer) clearTimeout(appState.reflexTimer);
+      document.getElementById('arena-screen').classList.add('hidden');
+      document.getElementById('lobby-screen').classList.remove('hidden');
+      updateHeaderAndScores();
+    });
+
+    document.getElementById('btn-random-code').addEventListener('click', () => {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let out = 'A';
+      for (let i = 0; i < 5; i++) {
+        out += chars[Math.floor(Math.random() * chars.length)];
+      }
+      document.getElementById('input-room-code').value = out;
+    });
+
+    document.getElementById('btn-join-room').addEventListener('click', () => {
+      appState.p1Name = (document.getElementById('input-p1-name').value || 'Kadir').trim();
+      appState.p2Name = (document.getElementById('input-p2-name').value || 'Canım').trim();
+      const code = (document.getElementById('input-room-code').value || 'BIZIM7').trim().toUpperCase();
+      appState.roomCode = code || 'BIZIM7';
+      document.getElementById('input-room-code').value = appState.roomCode;
+      persistState();
+      updateHeaderAndScores();
+      pullRoomSync();
+      SoftAudio.lock();
+    });
+
+    // Özel Soru Modalı
+    const customModal = document.getElementById('custom-modal');
+    document.getElementById('btn-open-custom').addEventListener('click', () => {
+      document.getElementById('custom-msg').textContent = '';
+      customModal.classList.remove('hidden');
+    });
+    document.getElementById('btn-close-custom').addEventListener('click', () => customModal.classList.add('hidden'));
+
+    document.getElementById('btn-save-custom').addEventListener('click', () => {
+      const mode = document.getElementById('custom-mode').value;
+      const q = document.getElementById('custom-q').value.trim();
+      const opts = [
+        document.getElementById('custom-opt-0').value.trim(),
+        document.getElementById('custom-opt-1').value.trim(),
+        document.getElementById('custom-opt-2').value.trim(),
+        document.getElementById('custom-opt-3').value.trim()
+      ];
+      const ans = Number(document.getElementById('custom-ans').value);
+
+      if (!q || opts.some((o) => !o)) {
+        document.getElementById('custom-msg').className = 'text-xs font-bold text-rose-400';
+        document.getElementById('custom-msg').textContent = 'Lütfen soru metnini ve 4 seçeneğin tamamını doldurun.';
+        return;
+      }
+
+      appState.customQuestions[mode].unshift({ q, options: opts, answer: ans });
+      persistState();
+
+      document.getElementById('custom-q').value = '';
+      ['custom-opt-0', 'custom-opt-1', 'custom-opt-2', 'custom-opt-3'].forEach((id) => {
+        document.getElementById(id).value = '';
+      });
+      document.getElementById('custom-msg').className = 'text-xs font-bold text-emerald-400';
+      document.getElementById('custom-msg').textContent = 'Özel sorunuz kaydedildi! Bu modda en başa eklendi.';
+      SoftAudio.reveal(true);
+    });
+
+    // Canlı Firebase Bağlantı Modalı
+    const syncModal = document.getElementById('sync-modal');
+    document.getElementById('btn-open-sync').addEventListener('click', () => {
+      document.getElementById('fb-db-url').value = appState.fbConfig.dbUrl || '';
+      document.getElementById('fb-api-key').value = appState.fbConfig.apiKey || '';
+      document.getElementById('sync-status-msg').textContent = '';
+      syncModal.classList.remove('hidden');
+    });
+    document.getElementById('btn-close-sync').addEventListener('click', () => syncModal.classList.add('hidden'));
+
+    document.getElementById('btn-save-fb').addEventListener('click', () => {
+      const url = document.getElementById('fb-db-url').value.trim();
+      const key = document.getElementById('fb-api-key').value.trim();
+      if (url && !url.startsWith('https://')) {
+        document.getElementById('sync-status-msg').className = 'text-xs font-bold text-rose-400';
+        document.getElementById('sync-status-msg').textContent = 'URL https:// ile başlamalıdır.';
+        return;
+      }
+      appState.fbConfig = { dbUrl: url, apiKey: key };
+      persistState();
+      updateHeaderAndScores();
+      pullRoomSync();
+      document.getElementById('sync-status-msg').className = 'text-xs font-bold text-emerald-400';
+      document.getElementById('sync-status-msg').textContent = url
+        ? 'Canlı Firebase Realtime bağlantısı kaydedildi!'
+        : 'Demo Canlı Simülasyon moduna geçildi.';
+    });
+
+    document.getElementById('btn-clear-fb').addEventListener('click', () => {
+      appState.fbConfig = { dbUrl: '', apiKey: '' };
+      document.getElementById('fb-db-url').value = '';
+      document.getElementById('fb-api-key').value = '';
+      persistState();
+      updateHeaderAndScores();
+      document.getElementById('sync-status-msg').className = 'text-xs font-bold text-amber-300';
+      document.getElementById('sync-status-msg').textContent = 'Demo Canlı Simülasyon aktif.';
+    });
+
+    // Ses Butonu
+    const btnSound = document.getElementById('btn-toggle-sound');
+    btnSound.addEventListener('click', () => {
+      const isMuted = SoftAudio.toggleMute();
+      btnSound.textContent = isMuted ? '🔇' : '🔊';
+    });
+
+    // Başlangıç senkronizasyonu
+    document.getElementById('input-p1-name').value = appState.p1Name;
+    document.getElementById('input-p2-name').value = appState.p2Name;
+    document.getElementById('input-room-code').value = appState.roomCode;
+    updateHeaderAndScores();
+
+    pollHandle = setInterval(() => {
+      if (isFirebaseConfigured()) pullRoomSync();
+    }, 1800);
+  </script>
+</body>
+</html>

@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#14091d" />
-  <title>Bizim Oyun — 4 Modlu Canlı Odalı Çift Oyunu</title>
+  <title>AYSOLY — Canlı Odalı Çift Oyunu</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -82,7 +82,7 @@
 </head>
 <body class="flex flex-col min-h-screen">
 
-  <!-- ÜST BAR: ODA DURUMU, SKOR VE AYARLAR -->
+  <!-- ÜST BAR -->
   <header class="sticky top-0 z-30 border-b border-fuchsia-500/20 bg-[#11081a]/90 backdrop-blur-md">
     <div class="max-w-4xl mx-auto px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2.5 min-w-0">
@@ -91,7 +91,7 @@
         </div>
         <div class="truncate">
           <div class="text-sm sm:text-base font-black tracking-tight text-white truncate">
-            BİZİM OYUN
+            AYSOLY
           </div>
           <div id="header-room-status" class="text-[11px] text-emerald-300/90 truncate">
             Canlı Firebase Oda Hazır
@@ -105,7 +105,7 @@
           <span id="hud-p1-score" class="text-white">0</span>
           <span class="text-fuchsia-400">:</span>
           <span id="hud-p2-score" class="text-white">0</span>
-          <span id="hud-p2-name" class="text-amber-300">Sevgilim</span>
+          <span id="hud-p2-name" class="text-amber-300">Ayşe</span>
         </div>
 
         <button
@@ -138,24 +138,24 @@
     </div>
   </header>
 
-  <!-- ANA İÇERİK ALANI -->
+  <!-- ANA İÇERİK -->
   <main class="flex-1 max-w-4xl w-full mx-auto px-3 sm:px-5 py-4 sm:py-6 flex flex-col gap-4">
 
-    <!-- 1. GİRİŞ & ODA KURMA / KATILMA EKRANI -->
+    <!-- 1. LOBİ EKRANI -->
     <section id="lobby-screen" class="glass-card rounded-3xl p-5 sm:p-7 space-y-5">
       <div class="text-center space-y-1.5">
         <span class="inline-block px-3 py-1 rounded-full text-[11px] font-extrabold bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">
-          CANLI BULUT ODA BAĞLANTISI AKTİF
+          AYSOLY • CANLI BULUT ODA BAĞLANTISI AKTİF
         </span>
         <h1 class="text-2xl sm:text-3xl font-black text-white">
-          İkinize Özel 4 Oyun Modu
+          AYSOLY — İkinize Özel 5 Oyun Modu
         </h1>
         <p class="text-xs sm:text-sm text-fuchsia-100/75 max-w-xl mx-auto">
-          Telefon rolünüzü seçin, aynı <strong>Oda Kodu</strong> ile bağlanın; cevaplarınızı kilitlediğinizde ikinizde <strong>aynı anda</strong> açılsın.
+          Telefon rolünüzü seçin, aynı <strong>Oda Kodu</strong> ile bağlanın; soru modlarını veya <strong>15 kategorili 20 TL Açık Artırma</strong> modunu oynayın.
         </p>
       </div>
 
-      <!-- Cihaz Rol Seçimi (İki Farklı Telefon İçin Kritik) -->
+      <!-- Cihaz Rol Seçimi -->
       <div class="rounded-2xl bg-black/35 border border-fuchsia-400/30 p-3.5 space-y-2">
         <div class="text-[11px] font-extrabold uppercase tracking-wider text-fuchsia-200">
           📱 Bu Telefon Kimin? (Sen Oyuncu 1, Sevgilin Oyuncu 2 Seçmeli)
@@ -207,7 +207,7 @@
         </div>
       </div>
 
-      <!-- Oda Kodu Kurma / Katılma -->
+      <!-- Oda Kodu -->
       <div class="rounded-2xl bg-gradient-to-r from-rose-950/50 via-fuchsia-950/50 to-indigo-950/50 border border-fuchsia-400/30 p-4 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <span class="text-xs font-extrabold uppercase tracking-wider text-fuchsia-200">
@@ -223,7 +223,7 @@
             id="input-room-code"
             type="text"
             maxlength="10"
-            placeholder="Örn: BIZIM7"
+            placeholder="Örn: AYSOLY7"
             class="flex-1 rounded-xl bg-slate-950/90 border border-fuchsia-400/40 px-4 py-3 text-base font-black tracking-widest uppercase text-amber-300 focus:outline-none focus:border-amber-300"
           />
           <button
@@ -247,10 +247,10 @@
         </p>
       </div>
 
-      <!-- 4 OYUN MODU SEÇİM KARTLARI -->
+      <!-- 5 OYUN MODU SEÇİM KARTLARI -->
       <div class="space-y-2.5">
         <div class="text-xs font-extrabold uppercase tracking-wider text-fuchsia-300">
-          4 Oyun Modundan Birini Seçin
+          Oyun Modunu Seçin
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -265,7 +265,7 @@
             </div>
             <div class="mt-2 text-sm sm:text-base font-extrabold text-white">Beni Ne Kadar Tanıyorsun?</div>
             <p class="mt-1 text-xs text-slate-300 leading-relaxed">
-              Birbirinizle ilgili sorular ve özel anılar; cevabı kilitleyin, ikiniz seçince aynı anda görün!
+              Birbirinizle ilgili sorular; cevabı kilitleyin, ikiniz seçince aynı anda görün!
             </p>
           </button>
 
@@ -280,7 +280,7 @@
             </div>
             <div class="mt-2 text-sm sm:text-base font-extrabold text-white">Sıra Sende (Bilmece & Tahmin)</div>
             <p class="mt-1 text-xs text-slate-300 leading-relaxed">
-              Sıralı bilmeceler ve "hangisi daha fazla/eski?" tahminleriyle serinizi büyütün.
+              Sıralı bilmeceler ve genel kültür tahminleriyle serinizi büyütün.
             </p>
           </button>
 
@@ -295,7 +295,7 @@
             </div>
             <div class="mt-2 text-sm sm:text-base font-extrabold text-white">İki Kişilik Refleks Kapışması</div>
             <p class="mt-1 text-xs text-slate-300 leading-relaxed">
-              Eşzamanlı yeşil/altın sinyal geldiğinde ilk basan turu alır; erken basana faul!
+              Eşzamanlı yeşil sinyal geldiğinde ilk basan turu alır; erken basana faul!
             </p>
           </button>
 
@@ -310,7 +310,24 @@
             </div>
             <div class="mt-2 text-sm sm:text-base font-extrabold text-white">Senaryo & Uyum Testi</div>
             <p class="mt-1 text-xs text-slate-300 leading-relaxed">
-              Tatlı ve komik senaryolarda ikiniz ayrı seçin; aynı şıkta buluşunca Uyum bonusu kazanın!
+              Aynı şıkta buluşunca Uyum bonusu kazanın!
+            </p>
+          </button>
+
+          <button
+            type="button"
+            data-mode="auction"
+            class="mode-card sm:col-span-2 text-left rounded-2xl p-4 bg-gradient-to-r from-amber-950/55 via-rose-950/45 to-fuchsia-950/55 hover:brightness-110 border-2 border-amber-400/50 transition cursor-pointer"
+          >
+            <div class="flex items-center justify-between">
+              <span class="text-xl">🥪🍳🌯🍔🍕</span>
+              <span class="text-[10px] font-black px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950">MOD 5 • 15 KATEGORİ + YZ JÜRİ</span>
+            </div>
+            <div class="mt-2 text-base sm:text-lg font-black text-amber-200">
+              20 TL Açık Artırma (Tamamen Rastgele Sıra • 6 + 6 Zorunlu)
+            </div>
+            <p class="mt-1 text-xs text-fuchsia-100/85 leading-relaxed">
+              Ne geleceğini hiç tahmin edemezsiniz! 15 kategori, her turda karışık malzeme sırası ve sonunda <strong>Yapay Zekaya Sor</strong> ile "Kadir'in mi, Ayşe'nin mi yaptığı daha güzel?" jüri kararı!
             </p>
           </button>
         </div>
@@ -319,7 +336,6 @@
 
     <!-- 2. AKTİF OYUN SAHNESİ -->
     <section id="arena-screen" class="hidden glass-card rounded-3xl p-4 sm:p-6 space-y-4">
-      <!-- Arena Üst Bar -->
       <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-fuchsia-500/20">
         <div>
           <span id="arena-mode-badge" class="text-[11px] font-extrabold uppercase tracking-wider text-rose-300">MOD</span>
@@ -343,7 +359,7 @@
         </div>
       </div>
 
-      <!-- Canlı Kilit Durumu Bandı (Mod 1, 2, 4) -->
+      <!-- KİLİT DURUM BANDI (MOD 1, 2, 4) -->
       <div id="lock-status-strip" class="grid grid-cols-2 gap-2.5 text-xs">
         <div id="p1-lock-card" class="rounded-2xl bg-black/35 border border-slate-800 p-3 flex items-center justify-between">
           <span id="p1-lock-name" class="font-bold text-rose-300 truncate">Kadir</span>
@@ -355,7 +371,7 @@
         </div>
       </div>
 
-      <!-- SORU / SENARYO / BİLMECE ALANI (MOD 1, 2, 4) -->
+      <!-- SORU MODLARI (MOD 1, 2, 4) -->
       <div id="question-mode-box" class="space-y-4">
         <div class="rounded-2xl bg-gradient-to-br from-fuchsia-950/60 to-slate-950/80 border border-fuchsia-400/30 p-4 sm:p-6 text-center">
           <div id="turn-or-meta-tag" class="text-[11px] font-extrabold uppercase tracking-wider text-amber-300 mb-1.5">
@@ -366,10 +382,8 @@
           </p>
         </div>
 
-        <!-- 4 Seçenek -->
         <div id="arena-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
 
-        <!-- Eşzamanlı Açılış Sonuç Kartı -->
         <div id="reveal-banner" class="hidden rounded-2xl bg-emerald-950/50 border border-emerald-400/40 p-4 space-y-2">
           <div id="reveal-headline" class="text-sm sm:text-base font-black text-emerald-300">Sonuç Açıklandı!</div>
           <p id="reveal-detail" class="text-xs sm:text-sm text-slate-100 leading-relaxed"></p>
@@ -386,10 +400,10 @@
         </div>
       </div>
 
-      <!-- İKİ KİŞİLİK REFLEKS KAPIŞMASI ALANI (MOD 3) -->
+      <!-- REFLEKS MODU (MOD 3) -->
       <div id="reflex-mode-box" class="hidden space-y-3">
         <div class="text-center text-xs sm:text-sm text-fuchsia-100/85">
-          Ekran <strong>ALTIN / YEŞİL ("ŞİMDİ BAS!")</strong> rengine döndüğünde kendi tarafındaki butona ilk basan puanı alır!
+          Ekran <strong>YEŞİL ("ŞİMDİ BAS!")</strong> rengine döndüğünde kendi tarafındaki butona ilk basan puanı alır!
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -423,6 +437,185 @@
           </button>
         </div>
       </div>
+
+      <!-- MOD 5: 15 KATEGORİLİ 20 TL AÇIK ARTIRMA -->
+      <div id="auction-mode-box" class="hidden space-y-4">
+        <div class="rounded-2xl bg-black/35 border border-amber-400/25 p-3 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-300">
+              15 Kategori • Her Turda Tamamen Rastgele Malzeme Sırası
+            </span>
+            <button
+              id="btn-auc-restart"
+              type="button"
+              class="px-3 py-1.5 rounded-xl bg-rose-950/80 hover:bg-rose-900 border border-rose-400/40 text-xs font-bold text-rose-200 cursor-pointer"
+            >
+              🔀 Yeni Rastgele Tur
+            </button>
+          </div>
+
+          <div id="auc-category-buttons" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <!-- Bütçe & 6/6 Kontenjan Göstergesi -->
+        <div class="grid grid-cols-2 gap-3 text-xs">
+          <div class="rounded-2xl bg-rose-950/35 border border-rose-400/35 p-3 space-y-1">
+            <div class="flex items-center justify-between font-black">
+              <span id="auc-p1-name" class="text-rose-300">Kadir</span>
+              <span id="auc-p1-budget" class="text-amber-300">20 TL</span>
+            </div>
+            <div class="text-[11px] text-slate-300">
+              Aldığı Malzeme: <strong id="auc-p1-count" class="text-white">0 / 6</strong>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-amber-950/35 border border-amber-400/35 p-3 space-y-1">
+            <div class="flex items-center justify-between font-black">
+              <span id="auc-p2-name" class="text-amber-300">Ayşe</span>
+              <span id="auc-p2-budget" class="text-amber-300">20 TL</span>
+            </div>
+            <div class="text-[11px] text-slate-300">
+              Aldığı Malzeme: <strong id="auc-p2-count" class="text-white">0 / 6</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Aktif Açık Artırma Kartı -->
+        <div id="auc-active-card" class="rounded-2xl bg-gradient-to-br from-amber-950/55 via-fuchsia-950/60 to-slate-950/90 border border-amber-400/40 p-4 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span id="auc-round-label" class="text-[11px] font-black uppercase tracking-wider text-amber-300">
+              MALZEME 1 / 12
+            </span>
+            <span id="auc-item-type-badge" class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+              GERÇEK MALZEME
+            </span>
+          </div>
+
+          <div class="text-center space-y-1.5">
+            <div id="auc-item-emoji" class="text-4xl">🧀</div>
+            <h3 id="auc-item-title" class="text-xl sm:text-2xl font-black text-white">Bol Kaşar</h3>
+            <p class="text-xs sm:text-sm text-fuchsia-100/80">
+              Sıra tamamen rastgele! Pas yok; ikiniz de teklif verin, fiyatı ve kime gideceğini belirleyin.
+            </p>
+          </div>
+
+          <div class="rounded-2xl bg-black/40 border border-fuchsia-500/25 p-3.5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span id="auc-my-bid-label" class="font-bold text-rose-300">Senin Teklifin (TL):</span>
+              <span id="auc-max-hint" class="text-amber-200 font-bold">Bütçen: 20 TL</span>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input
+                id="auc-bid-input"
+                type="number"
+                min="0"
+                max="20"
+                step="1"
+                value="2"
+                class="flex-1 rounded-xl bg-slate-950 border border-amber-400/40 px-3.5 py-2.5 text-base font-black text-amber-300 focus:outline-none focus:border-amber-300"
+              />
+              <button
+                id="btn-auc-lock-bid"
+                type="button"
+                class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:brightness-110 text-slate-950 font-black text-sm cursor-pointer"
+              >
+                🔒 Teklifi Kilitle (Pas Yok)
+              </button>
+            </div>
+
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" data-quick="0" class="auc-quick-btn px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-[11px] font-bold text-slate-200 cursor-pointer">0 TL</button>
+              <button type="button" data-quick="1" class="auc-quick-btn px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-[11px] font-bold text-slate-200 cursor-pointer">1 TL</button>
+              <button type="button" data-quick="3" class="auc-quick-btn px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-[11px] font-bold text-slate-200 cursor-pointer">3 TL</button>
+              <button type="button" data-quick="5" class="auc-quick-btn px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-[11px] font-bold text-slate-200 cursor-pointer">5 TL</button>
+              <button type="button" data-quick="8" class="auc-quick-btn px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-[11px] font-bold text-slate-200 cursor-pointer">8 TL</button>
+            </div>
+
+            <div id="auc-lock-status" class="text-xs font-bold text-fuchsia-200">
+              Teklifler bekleniyor...
+            </div>
+          </div>
+
+          <div id="auc-round-outcome" class="hidden rounded-2xl bg-emerald-950/55 border border-emerald-400/40 p-4 space-y-3">
+            <div id="auc-outcome-text" class="text-xs sm:text-sm font-black text-emerald-300"></div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <button
+                  id="btn-auc-give-p1"
+                  type="button"
+                  class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-extrabold text-xs cursor-pointer"
+                >
+                  Bu Malzeme <span id="auc-give-p1-name">Kadir</span>'e Gitsin
+                </button>
+                <button
+                  id="btn-auc-give-p2"
+                  type="button"
+                  class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs cursor-pointer"
+                >
+                  Bu Malzeme <span id="auc-give-p2-name">Ayşe</span>'ye Gitsin
+                </button>
+              </div>
+
+              <button
+                id="btn-auc-next"
+                type="button"
+                class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs sm:text-sm cursor-pointer"
+              >
+                Sonraki Malzeme →
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6 + 6 Malzeme Sepetleri ve Final Özeti + Yapay Zekaya Sor (Jüri) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+          <div class="rounded-2xl bg-black/35 border border-rose-500/25 p-3.5 space-y-2">
+            <div class="font-black text-rose-300 flex items-center justify-between">
+              <span id="auc-bag1-title">Kadir'in Tabağı</span>
+              <span id="auc-bag1-score" class="text-emerald-300">Puan: 0</span>
+            </div>
+            <ul id="auc-bag1-list" class="space-y-1 text-slate-200"></ul>
+          </div>
+
+          <div class="rounded-2xl bg-black/35 border border-amber-500/25 p-3.5 space-y-2">
+            <div class="font-black text-amber-300 flex items-center justify-between">
+              <span id="auc-bag2-title">Ayşe'nin Tabağı</span>
+              <span id="auc-bag2-score" class="text-emerald-300">Puan: 0</span>
+            </div>
+            <ul id="auc-bag2-list" class="space-y-1 text-slate-200"></ul>
+          </div>
+        </div>
+
+        <div id="auc-final-summary" class="hidden rounded-2xl bg-gradient-to-r from-amber-500/20 via-fuchsia-500/20 to-emerald-500/20 border border-amber-300/40 p-4 sm:p-5 text-center space-y-3">
+          <div id="auc-winner-headline" class="text-base sm:text-xl font-black text-amber-200"></div>
+          <p id="auc-winner-detail" class="text-xs sm:text-sm text-slate-100"></p>
+
+          <div id="auc-ai-verdict-box" class="hidden rounded-2xl bg-slate-950/75 border border-cyan-400/40 p-3.5 text-left space-y-1">
+            <div class="text-[11px] font-black uppercase tracking-wider text-cyan-300">
+              🤖 Yapay Zeka Jüri Kararı
+            </div>
+            <p id="auc-ai-verdict-text" class="text-xs sm:text-sm text-white leading-relaxed"></p>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-center gap-2.5 pt-1">
+            <button
+              id="btn-auc-ask-ai"
+              type="button"
+              class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-400 via-fuchsia-500 to-amber-400 hover:brightness-110 text-slate-950 font-black text-xs sm:text-sm shadow-lg cursor-pointer"
+            >
+              🤖 Yapay Zekaya Sor (Kimin Ki Daha Güzel?)
+            </button>
+            <button
+              id="btn-auc-finish-restart"
+              type="button"
+              class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-white font-bold text-xs sm:text-sm cursor-pointer"
+            >
+              🔀 Yeni Rastgele Tur
+            </button>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
 
@@ -430,7 +623,7 @@
   <div id="custom-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="glass-card w-full max-w-lg rounded-3xl p-5 sm:p-6 space-y-4 max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between border-b border-fuchsia-500/20 pb-3">
-        <h3 class="text-base sm:text-lg font-black text-rose-300">✍️ İkinize Özel Soru Ekle</h3>
+        <h3 class="text-base sm:text-lg font-black text-rose-300">✍️ AYSOLY — Özel Soru Ekle</h3>
         <button id="btn-close-custom" type="button" class="text-slate-400 hover:text-white font-bold px-2 cursor-pointer">✕</button>
       </div>
 
@@ -462,7 +655,7 @@
         </div>
 
         <div>
-          <label class="block text-xs font-bold text-amber-300 mb-1">Doğru / Referans Seçenek (Uyum modunda opsiyonel)</label>
+          <label class="block text-xs font-bold text-amber-300 mb-1">Doğru / Referans Seçenek</label>
           <select id="custom-ans" class="w-full rounded-xl bg-slate-950 border border-fuchsia-500/30 px-3 py-2.5 text-white text-xs">
             <option value="0">1. Seçenek</option>
             <option value="1">2. Seçenek</option>
@@ -484,7 +677,7 @@
     </div>
   </div>
 
-  <!-- UZAK MESAFE CANLI BAĞLANTI (FIREBASE REALTIME DB) AYAR MODALI -->
+  <!-- CANLI BAĞLANTI AYAR MODALI -->
   <div id="sync-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="glass-card w-full max-w-lg rounded-3xl p-5 sm:p-6 space-y-4 max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between border-b border-fuchsia-500/20 pb-3">
@@ -493,7 +686,7 @@
       </div>
 
       <p class="text-xs text-slate-300 leading-relaxed">
-        Veritabanı bağlantınız varsayılan olarak <strong>aysoly-7cceb</strong> projenize tanımlıdır. İsterseniz farklı bir veritabanı adresi girebilir veya mevcut bağlantıyla doğrudan oynayabilirsiniz.
+        Veritabanı bağlantınız varsayılan olarak <strong>aysoly-7cceb</strong> projenize tanımlıdır.
       </p>
 
       <div class="space-y-3 text-xs">
@@ -539,14 +732,32 @@
   </div>
 
   <script>
-    // =========================================================================
-    // 0. VARSAYILAN FIREBASE VERİTABANI ADRESİ
-    // =========================================================================
     const DEFAULT_FIREBASE_URL = 'https://aysoly-7cceb-default-rtdb.europe-west1.firebasedatabase.app';
 
-    // =========================================================================
-    // 1. YUMUŞAK WEB AUDIO SES MOTORU (HARİCİ DOSYA GEREKTİRMEZ)
-    // =========================================================================
+    function secureRandomInt(maxExclusive) {
+      if (maxExclusive <= 0) return 0;
+      if (window.crypto && window.crypto.getRandomValues) {
+        const buf = new Uint32Array(1);
+        const limit = Math.floor(0x100000000 / maxExclusive) * maxExclusive;
+        let r = 0;
+        do {
+          window.crypto.getRandomValues(buf);
+          r = buf[0];
+        } while (r >= limit);
+        return r % maxExclusive;
+      }
+      return Math.floor(Math.random() * maxExclusive);
+    }
+
+    function shuffleArr(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = secureRandomInt(i + 1);
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
     const SoftAudio = (() => {
       let ctx = null;
       let muted = false;
@@ -604,38 +815,124 @@
       };
     })();
 
-    // =========================================================================
-    // 2. BAŞLANGIÇ SORU VERİTABANI (4 MOD İÇİN HAZIR İÇERİK + ÖZEL SORU DESTEĞİ)
-    // =========================================================================
     const DEFAULT_QUESTIONS = {
       know: [
-        { q: 'Birlikte plan yaparken hangisi daha çok içimizi ısıtır?', options: ['Sürpriz bir kahve/tatlı', 'Uzun uzun sohbet yürüyüşü', 'Film/dizi maratonu', 'Hafta sonu kaçamağı'], answer: 1 },
-        { q: 'Moralimiz biraz düştüğünde en iyi ne iyi gelir?', options: ['Komik bir video/şaka', 'Sessizce sarılmak', 'Güzel bir yemek', 'Kısa bir mola'], answer: 1 },
-        { q: 'Tatil hayalimizde ilk akla gelen yer hangisi?', options: ['Deniz kenarı & gün batımı', 'Dağ evi & doğa', 'Yeni bir şehir keşfi', 'Sıcak bir kahve köşesi'], answer: 0 },
-        { q: 'Günün sonunda en keyifli an hangisidir?', options: ['Günün dedikodusu & gülüşmeler', 'Beraber bir şeyler atıştırmak', 'Yarınki planları kurmak', 'Huzurlu bir sessizlik'], answer: 0 }
+        { q: 'Birlikte plan yaparken hangisi daha çok içimizi ısıtır?', options: ['Sürpriz bir kahve/tatlı', 'Uzun uzun sohbet yürüyüşü', 'Film/dizi maratonu', 'Hafta sonu kaçamağı'], answer: 1, note: 'Bugün ikinizden biri için küçük bir kahve veya tatlı sözü verin ☕' },
+        { q: 'Moralimiz biraz düştüğünde en iyi ne iyi gelir?', options: ['Komik bir video/şaka', 'Sessizce sarılmak', 'Güzel bir yemek', 'Kısa bir mola'], answer: 1, note: 'Moral yükselten en sevdiğiniz şakayı şimdi söyleme sırası ✨' },
+        { q: 'Tatil hayalimizde ilk akla gelen yer hangisi?', options: ['Deniz kenarı & gün batımı', 'Dağ evi & doğa', 'Yeni bir şehir keşfi', 'Sıcak bir kahve köşesi'], answer: 0, note: 'İlk fırsatta gitmek istediğiniz o yeri 1 cümleyle tarif edin 🌅' },
+        { q: 'Günün sonunda en keyifli an hangisidir?', options: ['Günün dedikodusu & gülüşmeler', 'Beraber bir şeyler atıştırmak', 'Yarınki planları kurmak', 'Huzurlu bir sessizlik'], answer: 0, note: 'Bugün sizi en çok güldüren şeyi paylaşın 😊' },
+        { q: 'Birlikte izlemek için hangisi daha keyifli olur?', options: ['Sürükleyici bir gizem/fantastik', 'Kahkaha attıran komedi', 'Duygusal bir romantik film', 'Efsane bir klasik yapım'], answer: 1, note: 'Sıradaki film veya dizi seçimi kazananın olsun 🎬' },
+        { q: 'Sabah uyandığımızda ilk ne olsa gün güzel başlar?', options: ['Tatlı bir günaydın mesajı', 'Sıcacık çay veya kahve', 'Acele etmeden keyifli kahvaltı', 'Güzel bir şarkı'], answer: 0, note: 'Yarın sabah ilk mesajı kim atacak, şimdiden belli olsun ☀️' },
+        { q: 'Sürpriz yaparken hangisi daha etkileyicidir?', options: ['Küçük ama anlamlı bir not', 'Beklenmedik bir hediye', 'Gizlice ayarlanan bir buluşma', 'En sevilen yemeği hazırlamak'], answer: 0, note: 'Aklınızdaki en tatlı sürpriz fikrini birbirinize fısıldayın 🎁' },
+        { q: 'İkimizin ortak enerjisi en çok hangi ortamda parlar?', options: ['Kalabalık ve hareketli yerde', 'Sakin ve baş başa bir köşede', 'Açık havada yürürken', 'Evde rahat bir koltukta'], answer: 1, note: 'En sevdiğiniz ortak anı hangisiydi, kısaca hatırlayın 💞' },
+        { q: 'Bir karar verirken hangisi daha ağır basar?', options: ['İç ses / sezgi', 'Mantık ve plan', 'İkimizin ortak keyfi', 'Anlık heyecan'], answer: 2, note: 'İkinizin de "iyi ki" dediğiniz ortak karar neydi? 🌟' },
+        { q: 'Uzun mesafede veya ayrıyken en çok ne özlenir?', options: ['Ses tonu ve gülüş', 'Yan yana yürümek', 'Göz göze sohbet', 'Küçük günlük detaylar'], answer: 0, note: 'Şimdi bir sesli not veya tatlı bir iltifat zamanı 🎙️' }
       ],
       riddle: [
-        { q: 'Ben giderim o gider, arkamda tıkır tıkır ses eder. Nedir?', options: ['Saat', 'Gölge', 'Rüzgar', 'Ayakkabı'], answer: 3 },
-        { q: 'Dünyada deniz suyunun ortalama tuzluluk oranı hangisine daha yakındır?', options: ['%0.5', '%3.5', '%15', '%30'], answer: 1 },
-        { q: 'Hangisi Everest Dağı\'ndan daha yüksektir?', options: ['K2 Dağı', 'Kilimanjaro', 'Mauna Kea (tabandan zirveye)', 'Mont Blanc'], answer: 2 },
-        { q: 'Bir gün içinde Dünya kendi ekseni etrafında yaklaşık kaç derece döner?', options: ['180°', '360°', '90°', '720°'], answer: 1 }
+        { q: 'Ben giderim o gider, arkamda tıkır tıkır ses eder. Nedir?', options: ['Saat', 'Gölge', 'Rüzgar', 'Ayakkabı'], answer: 3, note: 'Sıradaki bilmece turuna geçmeye hazır mısınız? 🧩' },
+        { q: 'Dünyada deniz suyunun ortalama tuzluluk oranı hangisine daha yakındır?', options: ['%0.5', '%3.5', '%15', '%30'], answer: 1, note: 'Deniz kenarı planı yapanlar için güzel bir bilgi 🌊' },
+        { q: 'Hangisi Everest Dağı\'ndan daha yüksektir?', options: ['K2 Dağı', 'Kilimanjaro', 'Mauna Kea (tabandan zirveye)', 'Mont Blanc'], answer: 2, note: 'Tabandan zirveye ölçüldüğünde Mauna Kea zirvede! ⛰️' },
+        { q: 'Bir gün içinde Dünya kendi ekseni etrafında yaklaşık kaç derece döner?', options: ['180°', '360°', '90°', '720°'], answer: 1, note: 'Tam bir tur 360 derece 🌍' },
+        { q: 'Ağzı var dili yok, yatağı var uykusu yok. Nedir?', options: ['Nehir', 'Kitap', 'Ayna', 'Telefon'], answer: 0, note: 'Sıra diğer oyuncuda, bakalım sonraki bilmecede kim önde olacak? 💧' },
+        { q: 'Satürn\'ün halkaları ağırlıklı olarak neden oluşur?', options: ['Buz ve kaya parçacıkları', 'Sıvı altın', 'Yoğun demir tozu', 'Sadece gaz'], answer: 0, note: 'Gökyüzü gözlemi yapsak ilk neye bakardınız? 🪐' },
+        { q: 'İnsan vücudundaki en sert madde hangisidir?', options: ['Kaval kemiği', 'Diş minesi', 'Kıkırdak', 'Çene kemiği'], answer: 1, note: 'Gülüşünüzü koruyan diş minesi rekoru elinde 😁' },
+        { q: 'Hangi gezegen Güneş\'e en yakındır?', options: ['Venüs', 'Mars', 'Merkür', 'Dünya'], answer: 2, note: 'Uzay yolculuğu çıksa ilk hangi gezegene bilet alırdınız? 🚀' },
+        { q: 'Bir yıl içinde artık yıl hariç kaç gün vardır?', options: ['364', '365', '366', '360'], answer: 1, note: '365 günün her birinde yeni bir anı biriktirmeye devam 📅' },
+        { q: 'Hangi okyanus dünyanın en büyüğüdür?', options: ['Atlas Okyanusu', 'Hint Okyanusu', 'Büyük (Pasifik) Okyanus', 'Arktik Okyanusu'], answer: 2, note: 'Haritada en geniş mavilik Pasifik 🌏' }
       ],
       harmony: [
-        { q: 'Yağmur aniden bastırdı, şemsiye yok! Ne yapalım?', options: ['Islana ıslana gülerek yürüyelim', 'En yakın kafeye sığınıp çay içelim', 'Koşarak saçak altına kaçalım', 'Yağmurun dinmesini bekleyelim'], answer: 1 },
-        { q: 'Hiç plan yokken boş bir cumartesi akşamımız var; nasıl değerlendirelim?', options: ['Yeni bir tarif deneyelim', 'Eski fotoğraflara ve anılara bakalım', 'Açık havada yürüyüşe çıkalım', 'Oyun gecesi yapalım'], answer: 3 },
-        { q: 'Uzun bir yola çıkıyoruz; çalmaya başlayan ilk şarkı/mod ne olsun?', options: ['Neşeli hareketli parçalar', 'Sakin akustik & romantik', 'Efsane nostalji şarkılar', 'Sohbet / podcast'], answer: 0 },
-        { q: 'İkimiz için küçük bir ödül seçsek hangisi olsun?', options: ['Tatlı kaçamağı', 'Sürpriz küçük hediye', 'Birlikte fotoğraf çekimi', 'İkinci tur oyun'], answer: 0 }
+        { q: 'Yağmur aniden bastırdı, şemsiye yok! Ne yapalım?', options: ['Islana ıslana gülerek yürüyelim', 'En yakın kafeye sığınıp çay içelim', 'Koşarak saçak altına kaçalım', 'Yağmurun dinmesini bekleyelim'], answer: 1, note: 'Yağmur altında en unutulmaz sahne sizce hangisi olurdu? ☔' },
+        { q: 'Hiç plan yokken boş bir cumartesi akşamımız var; nasıl değerlendirelim?', options: ['Yeni bir tarif deneyelim', 'Eski fotoğraflara ve anılara bakalım', 'Açık havada yürüyüşe çıkalım', 'Oyun gecesi yapalım'], answer: 3, note: 'Bu akşam için ortak bir mini plan belirleyin ✨' },
+        { q: 'Uzun bir yola çıkıyoruz; çalmaya başlayan ilk şarkı/mod ne olsun?', options: ['Neşeli hareketli parçalar', 'Sakin akustik & romantik', 'Efsane nostalji şarkılar', 'Sohbet / podcast'], answer: 0, note: 'Yol şarkısı listenize bir parça ekleyin 🎶' },
+        { q: 'İkimiz için küçük bir ödül seçsek hangisi olsun?', options: ['Tatlı kaçamağı', 'Sürpriz küçük hediye', 'Birlikte fotoğraf çekimi', 'İkinci tur oyun'], answer: 0, note: 'Tatlı sözü veren taraf bunu not alsın 🍰' },
+        { q: 'Yeni bir şehre ilk kez ayak bastığımızda ilk durağımız neresi olsun?', options: ['Meşhur sokak lezzetleri', 'Manzaralı bir seyir noktası', 'Tarihi çarşı / merkez', 'Rahat bir kafe'], answer: 0, note: 'O şehirde ilk yiyeceğiniz şeyi hayal edin 🗺️' },
+        { q: 'Telefonlarımızı 1 saatliğine kenara bıraksak ne yapalım?', options: ['Uzun uzun sohbet edelim', 'Masa/kutu veya kart oyunu oynayalım', 'Müzik açıp dans/keyif yapalım', 'Kahve/çay eşliğinde dinlenelim'], answer: 0, note: 'En samimi sohbet konusu genelde en beklenmedik anda açılır 💬' },
+        { q: 'Günün yorgunluğunu atmak için en iyi akşam rutini hangisi?', options: ['Sıcak içecek + battaniye', 'Kısa akşam yürüyüşü', 'Komik videolarla gülmek', 'Erken ve huzurlu uyku'], answer: 0, note: 'İyi bir akşam için 10 saniyelik uyum kontrolü tamam 🌙' },
+        { q: 'Birlikte bir macera seçsek hangisi olurdu?', options: ['Gece treni / şehirlerarası yolculuk', 'Doğa kampı veya piknik', 'Lunapark / eğlence gecesi', 'Bilinmeyen bir yola sapmak'], answer: 1, note: 'Küçük maceralar büyük hikayelere dönüşür 🏕️' },
+        { q: 'Sürpriz bir kutlama yaparken tarzımız nasıl olsun?', options: ['Samimi ve içten', 'Eğlenceli ve şakalı', 'Sade ama unutulmaz', 'Tam sürprizli'], answer: 0, note: 'Birbirinize günün en içten teşekkürünü edin 🎈' },
+        { q: 'Bu oyunun sonunda kazanan ne istesin?', options: ['Bir sonraki buluşmada ikram', '10 saniyelik tatlı istek hakkı', 'Bir sonraki turu seçme hakkı', 'Büyük bir alkış ve gülümseme'], answer: 1, note: 'İstek hakkı devreye girdi, sıra sende! 🏆' }
       ]
     };
 
-    const SWEET_NOTES = [
-      'Tatlı Not: Kaybeden taraf bir sonraki kahveyi veya tatlıyı ısmarlar ☕🍰',
-      'Tatlı Not: Kazanan taraf 10 saniyelik "istek hakkı" kazandı ✨',
-      'Tatlı Not: Berabere veya tam uyum! Günün en güzel gülümsemesi sizinki 😊',
-      'Tatlı Not: Birbirinize en sevdiğiniz anıyı anlatma vakti 💞'
-    ];
+    const AUCTION_POOL = {
+      toast: {
+        emoji: '🧀', shortName: 'Tost', label: 'Tost Açık Artırması', bagSuffix: 'Tostu',
+        real: [['🧀', 'Bol Kaşar'], ['🥩', 'Sucuk Dilimleri'], ['🥓', 'Pastırma'], ['🥖', 'Bazlama Ekmeği'], ['🍞', 'Tost Ekmeği'], ['🍅', 'Domates Dilimi'], ['🌶️', 'Yeşil Biber'], ['🫒', 'Siyah Zeytin Ezmesi'], ['🌽', 'Mısır Taneleri'], ['🧈', 'Tereyağı'], ['🔥', 'Pul Biber'], ['🌿', 'Kekik'], ['🧀', 'Ezine Peyniri'], ['🍗', 'Tavuk Dilimleri'], ['🍄', 'Mantar'], ['🫑', 'Köz Biber'], ['🧅', 'Soğan Halkası'], ['🍅', 'Ketçap'], ['🧀', 'Cheddar'], ['🌿', 'Nane']],
+        absurd: [['🍦', 'Dondurma Külahı'], ['🖍️', 'Tebeşir Tozu'], ['🧦', 'Islak Çorap'], ['🍋', 'Limon Kolonyası'], ['🔥', 'Kibrit Çöpü'], ['🌾', 'Tavuk Yemi'], ['🫧', 'Baloncuk Sakız'], ['🥤', 'Plastik Pipet']]
+      },
+      breakfast: {
+        emoji: '🍳', shortName: 'Kahvaltı', label: 'Sabah Kahvaltısı Açık Artırması', bagSuffix: 'Kahvaltısı',
+        real: [['🧀', 'Beyaz Peynir'], ['🧀', 'Kaşar Peyniri'], ['🫒', 'Siyah Zeytin'], ['🫒', 'Yeşil Zeytin'], ['🍅', 'Domates'], ['🥒', 'Salatalık'], ['🌶️', 'Sivri Biber'], ['🥚', 'Haşlanmış Yumurta'], ['🧈', 'Tereyağı'], ['🍯', 'Süzme Bal'], ['🥛', 'Kaymak'], ['🍓', 'Çilek Reçeli'], ['🍒', 'Vişne Reçeli'], ['🥯', 'Simit'], ['🍞', 'Taze Ekmek'], ['🥐', 'Poğaça'], ['🥜', 'Ceviz İçi'], ['🌿', 'Maydanoz'], ['🍵', 'Demli Çay'], ['🍊', 'Portakal Suyu']],
+        absurd: [['🫙', 'Turşu Suyu'], ['🧅', 'Çiğ Soğan'], ['🍬', 'Acı Soslu Jelibon'], ['🐚', 'Deniz Kabuğu'], ['🪥', 'Diş Macunu'], ['🍲', 'Soğuk Çorba'], ['🧻', 'Islak Mendil'], ['🐦', 'Kuş Yemi']]
+      },
+      sandwich: {
+        emoji: '🥪', shortName: 'Sandviç', label: 'Sandviç Açık Artırması', bagSuffix: 'Sandviçi',
+        real: [['🥖', 'Baget Ekmeği'], ['🍞', 'Ciabatta Ekmeği'], ['🍗', 'Hindi Füme'], ['🥩', 'Dana Jambon'], ['🐟', 'Ton Balığı'], ['🧀', 'Cheddar Peyniri'], ['🥬', 'Marul Yaprağı'], ['🥗', 'Kıvırcık'], ['🍅', 'Domates'], ['🥒', 'Kornişon Turşu'], ['🌽', 'Mısır'], ['🥑', 'Avokado'], ['🫑', 'Kapya Biber'], ['🧀', 'Krem Peynir'], ['🥫', 'Mayonez'], ['🌭', 'Hardal'], ['🫒', 'Zeytinyağı'], ['🌿', 'Kekik'], ['🫒', 'Kapari'], ['🌿', 'Roka']],
+        absurd: [['🍉', 'Karpuz Dilimi'], ['🐱', 'Kedi Maması'], ['🧽', 'Bulaşık Süngeri'], ['🍭', 'Pamuk Şeker'], ['🪙', 'Bozuk Para'], ['🥔', 'Çiğ Patates'], ['🍬', 'Nane Şekeri'], ['🍂', 'Kuru Yaprak']]
+      },
+      dessert: {
+        emoji: '🍰', shortName: 'Tatlı', label: 'Tatlı Açık Artırması', bagSuffix: 'Tatlısı',
+        real: [['🌰', 'Antep Fıstığı'], ['🥜', 'Fındık'], ['🥜', 'Ceviz'], ['🍫', 'Bitter Çikolata'], ['🍫', 'Sütlü Çikolata'], ['🍓', 'Çilek'], ['🍌', 'Muz'], ['🍓', 'Frambuaz'], ['🥛', 'Kaymak'], ['🍨', 'Vanilyalı Dondurma'], ['🍯', 'Karamel Sos'], ['🤎', 'Tarçın'], ['🥥', 'Hindistan Cevizi'], ['🍪', 'Bisküvi Kırıntısı'], ['🍯', 'Bal'], ['🍨', 'Krema'], ['🍫', 'Kakao'], ['🍋', 'Limon Kabuğu'], ['🌰', 'Badem'], ['🫐', 'Böğürtlen']],
+        absurd: [['🧄', 'Sarımsak Dişi'], ['🧂', 'Tuzlu Leblebi'], ['🥤', 'Şalgam Suyu'], ['✏️', 'Kurşun Kalem'], ['🫙', 'Sirke'], ['🍖', 'İsli Et Parçası'], ['🖍️', 'Tebeşir'], ['🫘', 'Kuru Fasulye']]
+      },
+      cigkofte: {
+        emoji: '🌯', shortName: 'Çiğ Köfte', label: 'Çiğ Köfte Açık Artırması', bagSuffix: 'Dürümü',
+        real: [['🥬', 'Taze Marul'], ['🍋', 'Limon Dilimi'], ['🍇', 'Nar Ekşisi'], ['🌯', 'Lavaş Ekmeği'], ['🌶️', 'İsot'], ['🍅', 'Domates'], ['🥒', 'Salatalık'], ['🌿', 'Maydanoz'], ['🌿', 'Nane'], ['🌶️', 'Acı Sos'], ['🌽', 'Mısır'], ['🫒', 'Siyah Zeytin'], ['🧄', 'Sarımsaklı Sos'], ['🧅', 'Taze Soğan'], ['🌶️', 'Sivri Biber'], ['🧀', 'Beyaz Peynir'], ['🥤', 'Ayran'], ['🥤', 'Şalgam'], ['🥜', 'Ceviz'], ['🌿', 'Kekik']],
+        absurd: [['🍫', 'Çikolatalı Gofret'], ['🍨', 'Çilekli Dondurma'], ['🧼', 'Sabun Köpüğü'], ['🪨', 'Çakıl Taşı'], ['🍬', 'Pamuk Şeker'], ['🪥', 'Diş Fırçası'], ['🧦', 'Yün Çorap'], ['🧃', 'Vişne Suyu']]
+      },
+      burger: {
+        emoji: '🍔', shortName: 'Burger', label: 'Burger Açık Artırması', bagSuffix: 'Burgeri',
+        real: [['🍔', 'Brioche Ekmek'], ['🥩', 'Dana Köfte'], ['🍗', 'Çıtır Tavuk'], ['🧀', 'Cheddar Dilimi'], ['🥒', 'Kornişon Turşu'], ['🧅', 'Karamelize Soğan'], ['🥓', 'Dana Bacon'], ['🥬', 'Marul'], ['🍅', 'Domates'], ['🥫', 'Burger Sosu'], ['🍄', 'Sote Mantar'], ['🌶️', 'Jalapeno'], ['🥑', 'Avokado'], ['🍟', 'Patates Kızartması'], ['🧀', 'Emmental'], ['🧅', 'Mor Soğan'], ['🥫', 'Barbekü Sos'], ['🌿', 'Roka'], ['🥚', 'Sahanda Yumurta'], ['🌶️', 'Acı Sos']],
+        absurd: [['🍌', 'Muz Dilimi'], ['🍬', 'Jelibon'], ['🧽', 'Sünger'], ['🧴', 'Şampuan'], ['🪙', 'Metal Para'], ['🍰', 'Pasta Dilimi'], ['🖍️', 'Tebeşir'], ['🌿', 'Kuru Ot']]
+      },
+      pizza: {
+        emoji: '🍕', shortName: 'Pizza', label: 'Pizza Açık Artırması', bagSuffix: 'Pizzası',
+        real: [['🧀', 'Mozzarella'], ['🍅', 'Domates Sosu'], ['🍕', 'İnce Hamur'], ['🍄', 'Mantar'], ['🫒', 'Siyah Zeytin'], ['🫑', 'Yeşil Biber'], ['🌽', 'Mısır'], ['🥩', 'Sucuk'], ['🥓', 'Pepperoni'], ['🧀', 'Parmesan'], ['🌿', 'Fesleğen'], ['🌿', 'Kekik'], ['🧅', 'Kırmızı Soğan'], ['🍅', 'Çeri Domates'], ['🧀', 'Rokfor / Küflü'], ['🍗', 'Tavuk Parçaları'], ['🌶️', 'Pul Biber'], ['🫒', 'Zeytinyağı'], ['🥓', 'Pastırma'], ['🫑', 'Kapya Biber']],
+        absurd: [['🍦', 'Dondurma Topu'], ['🧦', 'Islak Çorap'], ['🍭', 'Lolipop'], ['📎', 'Ataş'], ['🫙', 'Çamaşır Suyu'], ['🍬', 'Nane Şekeri'], ['🪨', 'Taş Parçası'], ['🥥', 'Hindistan Cevizi']]
+      },
+      doner: {
+        emoji: '🥙', shortName: 'Döner', label: 'Döner & Dürüm Açık Artırması', bagSuffix: 'Dürümü',
+        real: [['🥩', 'Yaprak Et Döner'], ['🍗', 'Tavuk Döner'], ['🌯', 'İnce Lavaş'], ['🍞', 'Tombik Ekmek'], ['🍟', 'Patates Kızartması'], ['🍅', 'Domates'], ['🧅', 'Soğan & Maydanoz'], ['🥒', 'Turşu'], ['🌶️', 'Acı Sos'], ['🥫', 'Sarımsaklı Sos'], ['🌿', 'Sumak'], ['🌶️', 'Köz Biber'], ['🧀', 'Kaşar'], ['🥤', 'Köpüklü Ayran'], ['🍋', 'Limon'], ['🥬', 'Marul'], ['🔥', 'Pul Biber'], ['🌿', 'Nane'], ['🥫', 'Ketçap'], ['🥫', 'Mayonez']],
+        absurd: [['🍓', 'Çilek Reçeli'], ['🍨', 'Vanilyalı Dondurma'], ['🪥', 'Diş Macunu'], ['🪙', 'Bozuk Para'], ['🍬', 'Jelibon'], ['🧽', 'Bulaşık Süngeri'], ['🎈', 'Patlamış Balon'], ['🌾', 'Kuş Yemi']]
+      },
+      pide: {
+        emoji: '🫓', shortName: 'Pide & Lahmacun', label: 'Lahmacun & Pide Açık Artırması', bagSuffix: 'Tepsisi',
+        real: [['🫓', 'Çıtır Hamur'], ['🥩', 'Zırh Kıyması'], ['🧀', 'Kaşar Peyniri'], ['🥩', 'Kuşbaşı Et'], ['🥚', 'Yumurta'], ['🍅', 'Domates'], ['🌶️', 'Sivri Biber'], ['🌿', 'Maydanoz'], ['🍋', 'Limon'], ['🧈', 'Tereyağı'], ['🌶️', 'Kapya Biber'], ['🧅', 'Soğan'], ['🧄', 'Sarımsak'], ['🔥', 'Pul Biber'], ['🌿', 'Kekik'], ['🧀', 'Beyaz Peynir'], ['🍄', 'Mantar'], ['🥓', 'Pastırma'], ['🥤', 'Ayran'], ['🥗', 'Çoban Salata']],
+        absurd: [['🍫', 'Bitter Çikolata'], ['🍦', 'Külah Dondurma'], ['🧦', 'Çorap'], ['🖍️', 'Tebeşir'], ['🍭', 'Pamuk Şeker'], ['🫙', 'Sirke'], ['🪙', 'Madeni Para'], ['🧻', 'Islak Mendil']]
+      },
+      pasta: {
+        emoji: '🍝', shortName: 'Makarna', label: 'Makarna & Noodle Açık Artırması', bagSuffix: 'Tabağı',
+        real: [['🍝', 'Penne / Fiyonk'], ['🍜', 'Noodle'], ['🍅', 'Domates Sosu'], ['🧀', 'Parmesan'], ['🥛', 'Krema'], ['🍄', 'Mantar'], ['🍗', 'Tavuk'], ['🌿', 'Fesleğen'], ['🧄', 'Sarımsak'], ['🫒', 'Zeytinyağı'], ['🌶️', 'Acı Sos'], ['🌿', 'Kekik'], ['🌽', 'Mısır'], ['🫒', 'Zeytin'], ['🧀', 'Kaşar'], ['🥩', 'Kıyma'], ['🫑', 'Biber'], ['🥦', 'Brokoli'], ['🍋', 'Limon'], ['🔥', 'Karabiber']],
+        absurd: [['🍬', 'Jelibon'], ['🍦', 'Dondurma'], ['🪥', 'Diş Fırçası'], ['🪙', 'Bozuk Para'], ['🧽', 'Sünger'], ['🖍️', 'Kalem'], ['🍋', 'Kolonya'], ['🪨', 'Taş']]
+      },
+      salad: {
+        emoji: '🥗', shortName: 'Salata & Bowl', label: 'Salata & Bowl Açık Artırması', bagSuffix: 'Bowl\'u',
+        real: [['🥬', 'Akdeniz Yeşilliği'], ['🥑', 'Avokado'], ['🍅', 'Çeri Domates'], ['🥒', 'Salatalık'], ['🌽', 'Mısır'], ['🧀', 'Lor / Beyaz Peynir'], ['🥜', 'Ceviz'], ['🫒', 'Zeytinyağı'], ['🍋', 'Limon Suyu'], ['🍇', 'Nar Tanesi'], ['🍗', 'Izgara Tavuk'], ['🌿', 'Roka'], ['🌿', 'Nane'], ['🥕', 'Havuç'], ['🫒', 'Siyah Zeytin'], ['🫘', 'Nohut / Fasulye'], ['🌿', 'Dereotu'], ['🧂', 'Sumak'], ['🌰', 'Badem'], ['🍞', 'Kruton']],
+        absurd: [['🍫', 'Çikolata Sosu'], ['🍭', 'Pamuk Şeker'], ['🧦', 'Islak Çorap'], ['🖍️', 'Tebeşir'], ['🪙', 'Para'], ['🍬', 'Nane Şekeri'], ['🫙', 'Turşu Suyu'], ['🌾', 'Tavuk Yemi']]
+      },
+      snacks: {
+        emoji: '🍟', shortName: 'Atıştırmalık', label: 'Sokak Atıştırmalıkları Açık Artırması', bagSuffix: 'Paketi',
+        real: [['🍟', 'Patates Kızartması'], ['🍿', 'Tereyağlı Mısır'], ['🧀', 'Mozzarella Çubuğu'], ['🍗', 'Tavuk Kanat'], ['🧅', 'Soğan Halkası'], ['🥫', 'Cheddar Sos'], ['🥫', 'Acı Sos'], ['🥜', 'Kavrulmuş Fındık'], ['🥜', 'Kaju'], ['🥨', 'Simit / Kraker'], ['🌽', 'Nachos'], ['🥑', 'Guacamole'], ['🌶️', 'Jalapeno'], ['🧀', 'Peynir Topları'], ['🍅', 'Ketçap'], ['🥫', 'Mayonez'], ['🌿', 'Kekik'], ['🔥', 'Pul Biber'], ['🍋', 'Limon'], ['🥔', 'Elma Dilim Patates']],
+        absurd: [['🧼', 'Sabun'], ['🪥', 'Diş Macunu'], ['🪙', 'Bozuk Para'], ['🧦', 'Çorap'], ['🖍️', 'Tebeşir'], ['🧽', 'Sünger'], ['🫙', 'Sirke'], ['🪨', 'Taş']]
+      },
+      drinks: {
+        emoji: '🧋', shortName: 'İçecekler', label: 'Kahve & Soğuk İçecekler Açık Artırması', bagSuffix: 'Menüsü',
+        real: [['☕', 'Sıcak Latte'], ['🧊', 'Buzlu Amerikanо'], ['🧋', 'Soğuk Kahve'], ['🍵', 'Demli Çay'], ['🍊', 'Taze Portakal Suyu'], ['🍋', 'Naneli Limonata'], ['🍓', 'Çilekli Milkshake'], ['🍫', 'Sıcak Çikolata'], ['🍵', 'Bitki Çayı'], ['🥛', 'Süt'], ['🧊', 'Buz Küpleri'], ['🍯', 'Bal'], ['🤎', 'Tarçın'], ['🥥', 'Hindistan Cevizi Sütü'], ['🍑', 'Şeftali Soğuk Çay'], ['🍏', 'Yeşil Elma Suyu'], ['🫐', 'Böğürtlen İçecek'], ['☕', 'Türk Kahvesi'], ['🍬', 'Karamel Şurubu'], ['🍋', 'Limon Dilimi']],
+        absurd: [['🫙', 'Sirke'], ['🥤', 'Şalgam + Süt'], ['🧼', 'Sabunlu Su'], ['🧂', 'Tuzlu Su'], ['🖍️', 'Tebeşir Tozu'], ['🧦', 'Çorap Suyu'], ['🪙', 'Madeni Para'], ['🪥', 'Diş Macunu']]
+      },
+      icecream: {
+        emoji: '🍨', shortName: 'Dondurma', label: 'Dondurma & Soğuk Tatlı Açık Artırması', bagSuffix: 'Kasesi',
+        real: [['🍨', 'Vanilyalı Dondurma'], ['🍫', 'Çikolatalı Dondurma'], ['🍓', 'Çilekli Dondurma'], ['🌰', 'Antep Fıstıklı'], ['🍦', 'Çıtır Külah'], ['🍫', 'Bitter Sos'], ['🍯', 'Karamel Sos'], ['🥜', 'Fındık Kırığı'], ['🥥', 'Hindistan Cevizi'], ['🍌', 'Muz Dilimi'], ['🫐', 'Böğürtlen'], ['🍒', 'Vişne Sos'], ['🍪', 'Bisküvi'], ['🥛', 'Kaymak'], ['🤎', 'Tarçın'], ['🍋', 'Limon Sorbe'], ['🥭', 'Mango Sorbe'], ['🍫', 'Damla Çikolata'], ['🌰', 'Badem'], ['🍓', 'Frambuaz']],
+        absurd: [['🧄', 'Sarımsak'], ['🧅', 'Soğan'], ['🧂', 'Tuz'], ['🫙', 'Sirke'], ['🖍️', 'Tebeşir'], ['🧦', 'Çorap'], ['🪙', 'Para'], ['🌶️', 'Acı Biber']]
+      },
+      picnic: {
+        emoji: '🧺', shortName: 'Piknik', label: 'Piknik & Kamp Sepeti Açık Artırması', bagSuffix: 'Sepeti',
+        real: [['🍉', 'Soğuk Karpuz'], ['🧀', 'Beyaz Peynir'], ['🥖', 'Taze Ekmek'], ['🍅', 'Domates & Salatalık'], ['🫒', 'Zeytin'], ['🍓', 'Çilek'], ['☕', 'Termos Çay'], ['🥪', 'Sandviç'], ['🥜', 'Kuruyemiş'], ['🍪', 'Bisküvi'], ['🍫', 'Çikolata'], ['🍋', 'Limonata'], ['🥚', 'Haşlanmış Yumurta'], ['🌶️', 'Biber'], ['🧈', 'Tereyağı'], ['🍯', 'Reçel'], ['🍌', 'Muz'], ['🧃', 'Meyve Suyu'], ['🌿', 'Nane'], ['🔥', 'Köz Patates']],
+        absurd: [['🧼', 'Bulaşık Deterjanı'], ['🪥', 'Diş Fırçası'], ['🧦', 'Islak Çorap'], ['🖍️', 'Tebeşir'], ['🪙', 'Bozuk Para'], ['🧽', 'Sünger'], ['🫙', 'Çamaşır Suyu'], ['🪨', 'Taş']]
+      }
+    };
 
-    const STORAGE_KEY = 'bizim_oyun_couple_state_v2';
+    const STORAGE_KEY = 'aysoly_couple_state_v7';
 
     function loadSavedState() {
       try {
@@ -663,12 +960,13 @@
     const saved = loadSavedState();
 
     const appState = {
-      role: saved?.role || 'p1', // 'p1' veya 'p2'
+      role: saved?.role || 'p1',
       p1Name: saved?.p1Name || 'Kadir',
       p2Name: saved?.p2Name || 'Ayşe',
-      roomCode: saved?.roomCode || 'BIZIM7',
+      roomCode: saved?.roomCode || 'AYSOLY7',
       activeMode: 'know',
       roundIndex: 0,
+      deckOrder: [],
       scores: saved?.scores || { p1: 0, p2: 0 },
       customQuestions: saved?.customQuestions || { know: [], riddle: [], harmony: [] },
       fbConfig: saved?.fbConfig && saved.fbConfig.dbUrl !== undefined
@@ -679,12 +977,370 @@
       revealed: false,
       reflexPhase: 'waiting',
       reflexTimer: null,
-      reflexGoAt: 0
+      reflexGoAt: 0,
+      auction: {
+        category: 'toast',
+        items: [],
+        step: 0,
+        budgets: { p1: 20, p2: 20 },
+        bags: { p1: [], p2: [] },
+        bids: { p1: null, p2: null },
+        outcomeReady: false,
+        lastWinner: null,
+        lastPrice: 0,
+        finished: false,
+        aiVerdict: ''
+      }
     };
 
-    // =========================================================================
-    // 3. CANLI ODA SENKRONU (FIREBASE REALTIME REST + SİMÜLASYON YEDEĞİ)
-    // =========================================================================
+    function buildAuctionDeck(category) {
+      const pack = AUCTION_POOL[category] || AUCTION_POOL.toast;
+      const pickedReal = shuffleArr(pack.real).slice(0, 9).map(([emoji, name]) => ({
+        emoji, name, isAbsurd: false
+      }));
+      const pickedAbsurd = shuffleArr(pack.absurd).slice(0, 3).map(([emoji, name]) => ({
+        emoji, name, isAbsurd: true
+      }));
+      return shuffleArr([...pickedReal, ...pickedAbsurd]);
+    }
+
+    function renderCategoryButtons() {
+      const box = document.getElementById('auc-category-buttons');
+      box.innerHTML = '';
+      Object.entries(AUCTION_POOL).forEach(([key, pack]) => {
+        const active = appState.auction.category === key;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.setAttribute('data-cat', key);
+        btn.className = active
+          ? 'auc-cat-btn px-2.5 py-1.5 rounded-xl text-xs font-extrabold cursor-pointer bg-amber-400 text-slate-950'
+          : 'auc-cat-btn px-2.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer bg-slate-900 text-slate-200 border border-slate-700 hover:border-amber-400/50';
+        btn.textContent = `${pack.emoji} ${pack.shortName}`;
+        btn.addEventListener('click', () => initAuction(key));
+        box.appendChild(btn);
+      });
+    }
+
+    function initAuction(category = appState.auction.category) {
+      appState.auction = {
+        category,
+        items: buildAuctionDeck(category),
+        step: 0,
+        budgets: { p1: 20, p2: 20 },
+        bags: { p1: [], p2: [] },
+        bids: { p1: null, p2: null },
+        outcomeReady: false,
+        lastWinner: null,
+        lastPrice: 0,
+        finished: false,
+        aiVerdict: ''
+      };
+      renderAuction();
+      pushFullRoomState();
+    }
+
+    function scoreAuctionBag(bag) {
+      let pts = 0;
+      bag.forEach((it) => {
+        pts += it.isAbsurd ? -8 : 10;
+      });
+      return pts;
+    }
+
+    function generateAiJudgeVerdict() {
+      const auc = appState.auction;
+      const pack = AUCTION_POOL[auc.category] || AUCTION_POOL.toast;
+      const dishName = pack.shortName;
+
+      const real1 = auc.bags.p1.filter((x) => !x.isAbsurd).map((x) => x.name);
+      const absurd1 = auc.bags.p1.filter((x) => x.isAbsurd).map((x) => x.name);
+      const real2 = auc.bags.p2.filter((x) => !x.isAbsurd).map((x) => x.name);
+      const absurd2 = auc.bags.p2.filter((x) => x.isAbsurd).map((x) => x.name);
+
+      const s1 = scoreAuctionBag(auc.bags.p1);
+      const s2 = scoreAuctionBag(auc.bags.p2);
+
+      const p1ListText = real1.length ? real1.slice(0, 4).join(', ') : 'hiç gerçek malzeme';
+      const p2ListText = real2.length ? real2.slice(0, 4).join(', ') : 'hiç gerçek malzeme';
+
+      const p1AbsurdNote = absurd1.length
+        ? `Ama tabağına ${absurd1.join(' ve ')} girmiş, bu ${dishName} işini biraz bozmuş!`
+        : `Hiç absürt malzeme yemeden tertemiz bir ${dishName} toplamış!`;
+
+      const p2AbsurdNote = absurd2.length
+        ? `Ama ${absurd2.join(' ve ')} yüzünden ${dishName} biraz "deneysel" olmuş!`
+        : `Hiç absürt malzeme kaptırmadan tam kıvamında bir ${dishName} kurmuş!`;
+
+      const remarksP1Win = [
+        `Bence ${appState.p1Name}'in yaptığı ${dishName} daha güzel! (${p1ListText} uyumu efsane.) ${p2AbsurdNote}`,
+        `Jüri kararını verdi: ${appState.p1Name}'in ${dishName} tabağı açık ara daha iştah açıcı! ${appState.p2Name}'in tabağında ${p2AbsurdNote.charAt(0).toLowerCase() + p2AbsurdNote.slice(1)}`
+      ];
+
+      const remarksP2Win = [
+        `Bence ${appState.p2Name}'in yaptığı ${dishName} daha güzel! (${p2ListText} kombinasyonu şahane.) ${p1AbsurdNote}`,
+        `Jüri kararını verdi: ${appState.p2Name}'in ${dishName} tabağı daha lezzetli ve dengeli olmuş! ${appState.p1Name}'in tabağında ${p1AbsurdNote.charAt(0).toLowerCase() + p1AbsurdNote.slice(1)}`
+      ];
+
+      const remarksTie = [
+        `İkiniz de ${s1} puanla başa baş gittiniz! ${appState.p1Name}'in ${dishName} tabağında ${p1ListText}, ${appState.p2Name}'in tabağında ise ${p2ListText} var; bence ikisi de ayrı güzel ama küçük farkla karar sizde!`,
+        `Tam eşitlik çıktı! (${s1} - ${s2}). Bütçe ve malzeme dengesine bakınca iki ${dishName} de masaya gelse afiyetle yenir; bence kazananı kendi aranızda belirleyin!`
+      ];
+
+      if (s1 > s2) {
+        return remarksP1Win[secureRandomInt(remarksP1Win.length)];
+      }
+      if (s2 > s1) {
+        return remarksP2Win[secureRandomInt(remarksP2Win.length)];
+      }
+      return remarksTie[secureRandomInt(remarksTie.length)];
+    }
+
+    function renderAuction() {
+      const auc = appState.auction;
+      const pack = AUCTION_POOL[auc.category] || AUCTION_POOL.toast;
+      renderCategoryButtons();
+
+      document.getElementById('auc-p1-name').textContent = appState.p1Name;
+      document.getElementById('auc-p2-name').textContent = appState.p2Name;
+      document.getElementById('auc-p1-budget').textContent = `${auc.budgets.p1} TL`;
+      document.getElementById('auc-p2-budget').textContent = `${auc.budgets.p2} TL`;
+      document.getElementById('auc-p1-count').textContent = `${auc.bags.p1.length} / 6`;
+      document.getElementById('auc-p2-count').textContent = `${auc.bags.p2.length} / 6`;
+
+      document.getElementById('auc-bag1-title').textContent = `${appState.p1Name}'in ${pack.bagSuffix}`;
+      document.getElementById('auc-bag2-title').textContent = `${appState.p2Name}'in ${pack.bagSuffix}`;
+      document.getElementById('auc-bag1-score').textContent = `Puan: ${scoreAuctionBag(auc.bags.p1)}`;
+      document.getElementById('auc-bag2-score').textContent = `Puan: ${scoreAuctionBag(auc.bags.p2)}`;
+
+      document.getElementById('auc-give-p1-name').textContent = appState.p1Name;
+      document.getElementById('auc-give-p2-name').textContent = appState.p2Name;
+
+      const bag1El = document.getElementById('auc-bag1-list');
+      const bag2El = document.getElementById('auc-bag2-list');
+      bag1El.innerHTML = auc.bags.p1.length
+        ? auc.bags.p1.map((x) => `<li class="flex justify-between"><span>${x.emoji} ${x.name} ${x.isAbsurd ? '<span class="text-rose-400 font-bold">(Absürt)</span>' : ''}</span><span class="text-amber-300 font-bold">${x.paid} TL</span></li>`).join('')
+        : '<li class="text-slate-500">Henüz malzeme yok</li>';
+      bag2El.innerHTML = auc.bags.p2.length
+        ? auc.bags.p2.map((x) => `<li class="flex justify-between"><span>${x.emoji} ${x.name} ${x.isAbsurd ? '<span class="text-rose-400 font-bold">(Absürt)</span>' : ''}</span><span class="text-amber-300 font-bold">${x.paid} TL</span></li>`).join('')
+        : '<li class="text-slate-500">Henüz malzeme yok</li>';
+
+      const myBudget = appState.role === 'p1' ? auc.budgets.p1 : auc.budgets.p2;
+      const myBid = appState.role === 'p1' ? auc.bids.p1 : auc.bids.p2;
+      const bidInput = document.getElementById('auc-bid-input');
+      bidInput.max = String(myBudget);
+      if (Number(bidInput.value) > myBudget) bidInput.value = String(myBudget);
+
+      document.getElementById('auc-my-bid-label').textContent =
+        `${appState.role === 'p1' ? appState.p1Name : appState.p2Name} Teklifi (TL):`;
+      document.getElementById('auc-max-hint').textContent = `Bütçen: ${myBudget} TL`;
+
+      if (auc.finished || auc.step >= auc.items.length) {
+        auc.finished = true;
+        document.getElementById('auc-active-card').classList.add('hidden');
+        document.getElementById('auc-final-summary').classList.remove('hidden');
+
+        const s1 = scoreAuctionBag(auc.bags.p1);
+        const s2 = scoreAuctionBag(auc.bags.p2);
+        const winEl = document.getElementById('auc-winner-headline');
+        const detEl = document.getElementById('auc-winner-detail');
+
+        if (s1 > s2) {
+          winEl.textContent = `🏆 Puan Lideri: ${appState.p1Name} (${s1} puan vs ${s2} puan)!`;
+        } else if (s2 > s1) {
+          winEl.textContent = `🏆 Puan Lideri: ${appState.p2Name} (${s2} puan vs ${s1} puan)!`;
+        } else {
+          winEl.textContent = `🤝 Tam Eşitlik! İkiniz de ${s1} puan topladınız!`;
+        }
+        detEl.textContent =
+          `Kalan Bütçe → ${appState.p1Name}: ${auc.budgets.p1} TL (6/6) • ` +
+          `${appState.p2Name}: ${auc.budgets.p2} TL (6/6).`;
+
+        const verdictBox = document.getElementById('auc-ai-verdict-box');
+        if (auc.aiVerdict) {
+          verdictBox.classList.remove('hidden');
+          document.getElementById('auc-ai-verdict-text').textContent = auc.aiVerdict;
+        } else {
+          verdictBox.classList.add('hidden');
+        }
+        return;
+      }
+
+      document.getElementById('auc-active-card').classList.remove('hidden');
+      document.getElementById('auc-final-summary').classList.add('hidden');
+
+      const item = auc.items[auc.step];
+      document.getElementById('auc-round-label').textContent =
+        `${pack.label.toUpperCase()} • MALZEME ${auc.step + 1} / ${auc.items.length}`;
+
+      const badgeEl = document.getElementById('auc-item-type-badge');
+      if (item.isAbsurd) {
+        badgeEl.textContent = '🤪 ABSÜRT MALZEME';
+        badgeEl.className = 'text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-400/40';
+      } else {
+        badgeEl.textContent = '✅ GERÇEK MALZEME';
+        badgeEl.className = 'text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40';
+      }
+
+      document.getElementById('auc-item-emoji').textContent = item.emoji;
+      document.getElementById('auc-item-title').textContent = item.name;
+
+      const p1Locked = auc.bids.p1 !== null;
+      const p2Locked = auc.bids.p2 !== null;
+
+      bidInput.disabled = myBid !== null || auc.outcomeReady;
+      document.getElementById('btn-auc-lock-bid').disabled = myBid !== null || auc.outcomeReady;
+
+      document.getElementById('auc-lock-status').textContent =
+        `${appState.p1Name}: ${p1Locked ? '🔒 Kilitlendi' : 'Teklif giriyor...'} • ` +
+        `${appState.p2Name}: ${p2Locked ? '🔒 Kilitlendi' : 'Teklif giriyor...'}`;
+
+      const outcomeBox = document.getElementById('auc-round-outcome');
+      if (auc.outcomeReady) {
+        outcomeBox.classList.remove('hidden');
+        const suggestedWinner = auc.lastWinner || (auc.bags.p1.length >= 6 ? 'p2' : (auc.bags.p2.length >= 6 ? 'p1' : (auc.bids.p1 >= auc.bids.p2 ? 'p1' : 'p2')));
+        const winName = suggestedWinner === 'p1' ? appState.p1Name : appState.p2Name;
+        document.getElementById('auc-outcome-text').textContent =
+          `Teklifler: ${appState.p1Name} = ${auc.bids.p1} TL | ${appState.p2Name} = ${auc.bids.p2} TL → ` +
+          `Önerilen Alıcı: ${winName} (${auc.lastPrice} TL). Kime gideceğini aşağıdan seçebilirsiniz!`;
+      } else {
+        outcomeBox.classList.add('hidden');
+      }
+    }
+
+    function assignCurrentAuctionItem(targetRole) {
+      const auc = appState.auction;
+      if (auc.finished || auc.step >= auc.items.length) return;
+
+      let recipient = targetRole;
+      if (auc.bags[recipient].length >= 6) {
+        recipient = recipient === 'p1' ? 'p2' : 'p1';
+      }
+      if (auc.bags[recipient].length >= 6) return;
+
+      const item = auc.items[auc.step];
+      const proposedPrice = Number(auc.bids[recipient] ?? 0);
+      const paid = Math.max(0, Math.min(proposedPrice, auc.budgets[recipient]));
+
+      auc.budgets[recipient] -= paid;
+      auc.bags[recipient].push({
+        emoji: item.emoji,
+        name: item.name,
+        isAbsurd: item.isAbsurd,
+        paid
+      });
+
+      const nextStep = auc.step + 1;
+      if (auc.bags.p1.length === 6 || auc.bags.p2.length === 6) {
+        const other = auc.bags.p1.length === 6 ? 'p2' : 'p1';
+        for (let i = nextStep; i < auc.items.length && auc.bags[other].length < 6; i++) {
+          const rem = auc.items[i];
+          auc.bags[other].push({
+            emoji: rem.emoji,
+            name: rem.name,
+            isAbsurd: rem.isAbsurd,
+            paid: 0
+          });
+        }
+        auc.step = auc.items.length;
+        auc.finished = true;
+      } else {
+        auc.step = nextStep;
+      }
+
+      auc.bids = { p1: null, p2: null };
+      auc.outcomeReady = false;
+      auc.lastWinner = null;
+      auc.lastPrice = 0;
+
+      SoftAudio.reveal(!item.isAbsurd);
+      renderAuction();
+      pushFullRoomState();
+    }
+
+    // Malzemeler bittiğinde Yapay Zekaya Sor: yeni malzeme vermez, Kadir'in mi Ayşe'nin mi yaptığı daha güzel onu söyler
+    document.getElementById('btn-auc-ask-ai').addEventListener('click', () => {
+      appState.auction.aiVerdict = generateAiJudgeVerdict();
+      SoftAudio.reveal(true);
+      renderAuction();
+      pushFullRoomState();
+    });
+
+    document.getElementById('btn-auc-finish-restart').addEventListener('click', () => {
+      initAuction(appState.auction.category);
+    });
+
+    document.getElementById('btn-auc-lock-bid').addEventListener('click', () => {
+      const auc = appState.auction;
+      if (auc.finished || auc.outcomeReady) return;
+
+      const myRole = appState.role;
+      const myBudget = auc.budgets[myRole];
+      let val = Math.floor(Number(document.getElementById('auc-bid-input').value));
+      if (Number.isNaN(val) || val < 0) val = 0;
+      if (val > myBudget) val = myBudget;
+
+      auc.bids[myRole] = val;
+      SoftAudio.lock();
+
+      if (auc.bids.p1 !== null && auc.bids.p2 !== null) {
+        auc.outcomeReady = true;
+        if (auc.bags.p1.length >= 6) {
+          auc.lastWinner = 'p2';
+          auc.lastPrice = auc.bids.p2;
+        } else if (auc.bags.p2.length >= 6) {
+          auc.lastWinner = 'p1';
+          auc.lastPrice = auc.bids.p1;
+        } else {
+          auc.lastWinner = auc.bids.p1 >= auc.bids.p2 ? 'p1' : 'p2';
+          auc.lastPrice = auc.bids[auc.lastWinner];
+        }
+      }
+
+      renderAuction();
+      pushFullRoomState();
+    });
+
+    document.querySelectorAll('.auc-quick-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const myBudget = appState.auction.budgets[appState.role];
+        const qVal = Math.min(myBudget, Number(btn.getAttribute('data-quick')) || 0);
+        document.getElementById('auc-bid-input').value = String(qVal);
+      });
+    });
+
+    document.getElementById('btn-auc-give-p1').addEventListener('click', () => assignCurrentAuctionItem('p1'));
+    document.getElementById('btn-auc-give-p2').addEventListener('click', () => assignCurrentAuctionItem('p2'));
+    document.getElementById('btn-auc-next').addEventListener('click', () => {
+      const auc = appState.auction;
+      const suggested = auc.lastWinner || (auc.bids.p1 >= auc.bids.p2 ? 'p1' : 'p2');
+      assignCurrentAuctionItem(suggested);
+    });
+
+    document.getElementById('btn-auc-restart').addEventListener('click', () => {
+      initAuction(appState.auction.category);
+    });
+
+    function getQuestionsForMode(mode) {
+      const base = DEFAULT_QUESTIONS[mode] || [];
+      const custom = appState.customQuestions[mode] || [];
+      return [...custom, ...base];
+    }
+
+    function buildShuffledDeck(mode) {
+      const len = Math.max(1, getQuestionsForMode(mode).length);
+      return shuffleArr(Array.from({ length: len }, (_, i) => i));
+    }
+
+    function getCurrentQuestion() {
+      const list = getQuestionsForMode(appState.activeMode);
+      if (!appState.deckOrder || appState.deckOrder.length !== list.length) {
+        appState.deckOrder = buildShuffledDeck(appState.activeMode);
+      }
+      const pos = appState.roundIndex % list.length;
+      const qIdx = appState.deckOrder[pos] ?? pos;
+      return list[qIdx % list.length];
+    }
+
     let pollHandle = null;
 
     function isFirebaseConfigured() {
@@ -725,9 +1381,11 @@
             p2Name: appState.p2Name,
             mode: appState.activeMode,
             roundIndex: appState.roundIndex,
+            deckOrder: appState.deckOrder,
             p1Choice: appState.p1Choice,
             p2Choice: appState.p2Choice,
             scores: appState.scores,
+            auction: appState.auction,
             updatedAt: Date.now()
           })
         });
@@ -753,6 +1411,13 @@
           appState.p2Name = data.p2Name;
           document.getElementById('input-p2-name').value = data.p2Name;
           changed = true;
+        }
+
+        if (Array.isArray(data.deckOrder) && data.deckOrder.length > 0) {
+          if (JSON.stringify(data.deckOrder) !== JSON.stringify(appState.deckOrder)) {
+            appState.deckOrder = data.deckOrder;
+            changed = true;
+          }
         }
 
         if (data.mode && data.mode !== appState.activeMode && data.mode !== 'reflex') {
@@ -781,43 +1446,27 @@
           changed = true;
         }
 
+        if (data.auction && JSON.stringify(data.auction) !== JSON.stringify(appState.auction)) {
+          appState.auction = data.auction;
+          changed = true;
+        }
+
         if (changed) {
           updateHeaderAndScores();
           if (!document.getElementById('arena-screen').classList.contains('hidden')) {
-            renderQuestionArena();
-            if (appState.p1Choice !== null && appState.p2Choice !== null && !appState.revealed) {
-              revealChoices(false);
+            if (appState.activeMode === 'auction') {
+              renderAuction();
+            } else {
+              renderQuestionArena();
+              if (appState.p1Choice !== null && appState.p2Choice !== null && !appState.revealed) {
+                revealChoices(false);
+              }
             }
           }
         }
       } catch (e) {}
     }
 
-    function scheduleDemoPartnerLock() {
-      if (isFirebaseConfigured()) return;
-      const partnerKey = appState.role === 'p1' ? 'p2Choice' : 'p1Choice';
-      if (appState[partnerKey] !== null || appState.revealed) return;
-
-      const list = getQuestionsForMode(appState.activeMode);
-      const qObj = list[appState.roundIndex % list.length];
-
-      setTimeout(() => {
-        if (appState[partnerKey] !== null || appState.revealed) return;
-        if (document.getElementById('arena-screen').classList.contains('hidden')) return;
-        const pick = Math.random() < 0.6 ? qObj.answer : Math.floor(Math.random() * 4);
-        appState[partnerKey] = pick;
-        SoftAudio.lock();
-        updateLockCards();
-
-        if (appState.p1Choice !== null && appState.p2Choice !== null) {
-          revealChoices(true);
-        }
-      }, 1500);
-    }
-
-    // =========================================================================
-    // 4. ROL SEÇİMİ, SORU KİLİTLEME VE EŞZAMANLI AÇILMA MANTIĞI
-    // =========================================================================
     function updateRoleButtons() {
       const btn1 = document.getElementById('btn-role-p1');
       const btn2 = document.getElementById('btn-role-p2');
@@ -842,23 +1491,18 @@
       persistState();
     });
 
-    function getQuestionsForMode(mode) {
-      const base = DEFAULT_QUESTIONS[mode] || [];
-      const custom = appState.customQuestions[mode] || [];
-      return [...custom, ...base];
-    }
-
     function updateHeaderAndScores() {
       const modeNames = {
         know: 'Beni Ne Kadar Tanıyorsun?',
         riddle: 'Sıra Sende',
         reflex: 'İki Kişilik Refleks',
-        harmony: 'Senaryo & Uyum'
+        harmony: 'Senaryo & Uyum',
+        auction: 'AYSOLY • 20 TL Rastgele Açık Artırma'
       };
       const syncLabel = isFirebaseConfigured() ? 'Canlı Bulut Oda' : 'Demo Simülasyon';
       const roleTag = appState.role === 'p1' ? appState.p1Name : appState.p2Name;
       document.getElementById('header-room-status').textContent =
-        `Oda: ${appState.roomCode} • ${roleTag} • ${syncLabel}`;
+        `AYSOLY • Oda: ${appState.roomCode} • ${roleTag} • ${syncLabel}`;
 
       document.getElementById('connection-mode-badge').textContent =
         isFirebaseConfigured() ? 'Canlı Bulut Oda Aktif' : 'Demo Simülasyon Aktif';
@@ -873,8 +1517,8 @@
       document.getElementById('arena-p1-score').textContent = appState.scores.p1;
       document.getElementById('arena-p2-score').textContent = appState.scores.p2;
 
-      document.getElementById('arena-mode-badge').textContent = `ODA: ${appState.roomCode} (${roleTag})`;
-      document.getElementById('arena-title').textContent = modeNames[appState.activeMode] || 'Oyun';
+      document.getElementById('arena-mode-badge').textContent = `AYSOLY • ODA: ${appState.roomCode} (${roleTag})`;
+      document.getElementById('arena-title').textContent = modeNames[appState.activeMode] || 'AYSOLY';
     }
 
     function updateLockCards() {
@@ -911,20 +1555,22 @@
       updateHeaderAndScores();
       document.getElementById('question-mode-box').classList.remove('hidden');
       document.getElementById('reflex-mode-box').classList.add('hidden');
+      document.getElementById('auction-mode-box').classList.add('hidden');
       document.getElementById('lock-status-strip').classList.remove('hidden');
       if (!appState.revealed) {
         document.getElementById('reveal-banner').classList.add('hidden');
       }
 
-      const list = getQuestionsForMode(appState.activeMode);
-      const qObj = list[appState.roundIndex % list.length];
+      const totalCount = getQuestionsForMode(appState.activeMode).length;
+      const qObj = getCurrentQuestion();
       const myChoice = appState.role === 'p1' ? appState.p1Choice : appState.p2Choice;
 
       const turnStarter = appState.roundIndex % 2 === 0 ? appState.p1Name : appState.p2Name;
+      const qNumberInCycle = (appState.roundIndex % totalCount) + 1;
       document.getElementById('turn-or-meta-tag').textContent =
         appState.activeMode === 'riddle'
-          ? `TUR ${appState.roundIndex + 1} • SIRA: ${turnStarter}`
-          : `TUR ${appState.roundIndex + 1} • EŞZAMANLI KİLİTLEME`;
+          ? `TUR ${appState.roundIndex + 1} (${qNumberInCycle}/${totalCount}) • SIRA: ${turnStarter}`
+          : `TUR ${appState.roundIndex + 1} (${qNumberInCycle}/${totalCount}) • EŞZAMANLI KİLİTLEME`;
 
       document.getElementById('arena-prompt-text').textContent = qObj.q;
 
@@ -938,24 +1584,13 @@
         btn.disabled = myChoice !== null || appState.revealed;
         btn.className = 'option-btn rounded-2xl p-4 text-left flex items-center gap-3 cursor-pointer disabled:cursor-default';
 
-        if (myChoice === idx) {
-          btn.classList.add('locked-choice');
-        }
-
+        if (myChoice === idx) btn.classList.add('locked-choice');
         if (appState.revealed) {
           btn.classList.remove('locked-choice');
           if (appState.activeMode === 'harmony') {
-            if (appState.p1Choice === idx && appState.p2Choice === idx) {
-              btn.classList.add('reveal-win');
-            } else {
-              btn.classList.add('reveal-miss');
-            }
+            btn.classList.add(appState.p1Choice === idx && appState.p2Choice === idx ? 'reveal-win' : 'reveal-miss');
           } else {
-            if (idx === qObj.answer) {
-              btn.classList.add('reveal-win');
-            } else {
-              btn.classList.add('reveal-miss');
-            }
+            btn.classList.add(idx === qObj.answer ? 'reveal-win' : 'reveal-miss');
           }
         }
 
@@ -984,8 +1619,6 @@
 
       if (appState.p1Choice !== null && appState.p2Choice !== null) {
         revealChoices(true);
-      } else {
-        scheduleDemoPartnerLock();
       }
     }
 
@@ -993,29 +1626,25 @@
       if (appState.revealed) return;
       appState.revealed = true;
 
-      const list = getQuestionsForMode(appState.activeMode);
-      const qObj = list[appState.roundIndex % list.length];
+      const qObj = getCurrentQuestion();
       const letters = ['A', 'B', 'C', 'D'];
-
       const headlineEl = document.getElementById('reveal-headline');
       const detailEl = document.getElementById('reveal-detail');
       const noteEl = document.getElementById('sweet-task-note');
 
       if (appState.activeMode === 'harmony') {
         const matched = appState.p1Choice === appState.p2Choice;
-        if (matched) {
-          if (shouldPushScores && appState.role === 'p1') {
-            appState.scores.p1 += 10;
-            appState.scores.p2 += 10;
-          }
-          SoftAudio.reveal(true);
-          headlineEl.textContent = '✨ TAM UYUM! İkiniz de aynı şeyi seçtiniz (+10 Ortak Puan)';
-          detailEl.textContent = `İkiniz de "${letters[appState.p1Choice]}: ${qObj.options[appState.p1Choice]}" seçeneğinde buluştunuz!`;
-        } else {
-          SoftAudio.reveal(false);
-          headlineEl.textContent = '🎭 Farklı Tercihler! Sohbet Zamanı';
-          detailEl.textContent = `${appState.p1Name} "${letters[appState.p1Choice]}" dedi, ${appState.p2Name} ise "${letters[appState.p2Choice]}" seçti.`;
+        if (matched && shouldPushScores && appState.role === 'p1') {
+          appState.scores.p1 += 10;
+          appState.scores.p2 += 10;
         }
+        SoftAudio.reveal(matched);
+        headlineEl.textContent = matched
+          ? '✨ TAM UYUM! İkiniz de aynı şeyi seçtiniz (+10 Ortak Puan)'
+          : '🎭 Farklı Tercihler! Sohbet Zamanı';
+        detailEl.textContent = matched
+          ? `İkiniz de "${letters[appState.p1Choice]}: ${qObj.options[appState.p1Choice]}" seçeneğinde buluştunuz!`
+          : `${appState.p1Name} "${letters[appState.p1Choice]}" dedi, ${appState.p2Name} ise "${letters[appState.p2Choice]}" seçti.`;
       } else {
         const p1Correct = appState.p1Choice === qObj.answer;
         const p2Correct = appState.p2Choice === qObj.answer;
@@ -1024,14 +1653,13 @@
           if (p2Correct) appState.scores.p2 += 10;
         }
         SoftAudio.reveal(p1Correct || p2Correct);
-
         headlineEl.textContent = `Doğru Cevap: ${letters[qObj.answer]} (${qObj.options[qObj.answer]})`;
         detailEl.textContent =
           `${appState.p1Name}: ${letters[appState.p1Choice]} (${p1Correct ? '+10 puan ✓' : 'bilemedi'}) • ` +
           `${appState.p2Name}: ${letters[appState.p2Choice]} (${p2Correct ? '+10 puan ✓' : 'bilemedi'})`;
       }
 
-      noteEl.textContent = SWEET_NOTES[appState.roundIndex % SWEET_NOTES.length];
+      noteEl.textContent = qObj.note || 'Yeni soruya geçmeye hazırsınız 💞';
       renderQuestionArena();
       document.getElementById('reveal-banner').classList.remove('hidden');
 
@@ -1041,22 +1669,24 @@
     }
 
     document.getElementById('btn-next-round').addEventListener('click', () => {
-      appState.roundIndex += 1;
+      const totalCount = getQuestionsForMode(appState.activeMode).length;
+      const nextRound = appState.roundIndex + 1;
+      if (nextRound % totalCount === 0) {
+        appState.deckOrder = buildShuffledDeck(appState.activeMode);
+      }
+      appState.roundIndex = nextRound;
       appState.p1Choice = null;
       appState.p2Choice = null;
       appState.revealed = false;
       renderQuestionArena();
       patchRoomFields({
         roundIndex: appState.roundIndex,
+        deckOrder: appState.deckOrder,
         p1Choice: null,
         p2Choice: null
       });
-      scheduleDemoPartnerLock();
     });
 
-    // =========================================================================
-    // 5. MOD 3: İKİ KİŞİLİK REFLEKS KAPIŞMASI
-    // =========================================================================
     const padP1 = document.getElementById('reflex-pad-p1');
     const padP2 = document.getElementById('reflex-pad-p2');
 
@@ -1074,7 +1704,7 @@
       padP1.className = 'reflex-pad h-36 sm:h-44 rounded-3xl bg-rose-950/75 border-2 border-rose-400/50 flex flex-col items-center justify-center gap-1 cursor-pointer';
       padP2.className = 'reflex-pad h-36 sm:h-44 rounded-3xl bg-amber-950/75 border-2 border-amber-400/50 flex flex-col items-center justify-center gap-1 cursor-pointer';
 
-      const delayMs = 1300 + Math.floor(Math.random() * 2400);
+      const delayMs = 1300 + secureRandomInt(2400);
       appState.reflexTimer = setTimeout(() => {
         if (appState.reflexPhase !== 'waiting') return;
         appState.reflexPhase = 'go';
@@ -1129,14 +1759,11 @@
     padP2.addEventListener('click', () => handleReflexTap('p2'));
     document.getElementById('btn-reflex-next').addEventListener('click', startReflexRound);
 
-    // =========================================================================
-    // 6. EKRAN GEÇİŞLERİ, ODA YÖNETİMİ, ÖZEL SORU VE BAĞLANTI AYARLARI
-    // =========================================================================
     function syncInputsToState() {
       appState.p1Name = (document.getElementById('input-p1-name').value || 'Kadir').trim();
       appState.p2Name = (document.getElementById('input-p2-name').value || 'Ayşe').trim();
       const code = (document.getElementById('input-room-code').value || appState.roomCode).trim().toUpperCase();
-      appState.roomCode = code || 'BIZIM7';
+      appState.roomCode = code || 'AYSOLY7';
       document.getElementById('input-room-code').value = appState.roomCode;
       persistState();
     }
@@ -1144,6 +1771,7 @@
     function enterMode(mode) {
       appState.activeMode = mode;
       appState.roundIndex = 0;
+      appState.deckOrder = buildShuffledDeck(mode);
       appState.p1Choice = null;
       appState.p2Choice = null;
       appState.revealed = false;
@@ -1154,9 +1782,17 @@
       if (mode === 'reflex') {
         document.getElementById('question-mode-box').classList.add('hidden');
         document.getElementById('lock-status-strip').classList.add('hidden');
+        document.getElementById('auction-mode-box').classList.add('hidden');
         document.getElementById('reflex-mode-box').classList.remove('hidden');
         updateHeaderAndScores();
         startReflexRound();
+      } else if (mode === 'auction') {
+        document.getElementById('question-mode-box').classList.add('hidden');
+        document.getElementById('lock-status-strip').classList.add('hidden');
+        document.getElementById('reflex-mode-box').classList.add('hidden');
+        document.getElementById('auction-mode-box').classList.remove('hidden');
+        updateHeaderAndScores();
+        initAuction(appState.auction.category || 'toast');
       } else {
         renderQuestionArena();
         if (appState.role === 'p1') {
@@ -1164,7 +1800,6 @@
         } else {
           pullRoomSync();
         }
-        scheduleDemoPartnerLock();
       }
     }
 
@@ -1186,7 +1821,7 @@
       const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
       let out = 'A';
       for (let i = 0; i < 5; i++) {
-        out += chars[Math.floor(Math.random() * chars.length)];
+        out += chars[secureRandomInt(chars.length)];
       }
       document.getElementById('input-room-code').value = out;
     });
@@ -1201,10 +1836,9 @@
         await pullRoomSync();
       }
       document.getElementById('room-feedback-msg').textContent =
-        `✓ "${appState.roomCode}" odasına ${appState.role === 'p1' ? appState.p1Name : appState.p2Name} olarak bağlandın! Şimdi aşağıdan oyun modunu seç.`;
+        `✓ AYSOLY "${appState.roomCode}" odasına ${appState.role === 'p1' ? appState.p1Name : appState.p2Name} olarak bağlandın! Şimdi aşağıdan oyun modunu seç.`;
     });
 
-    // Özel Soru Modalı
     const customModal = document.getElementById('custom-modal');
     document.getElementById('btn-open-custom').addEventListener('click', () => {
       document.getElementById('custom-msg').textContent = '';
@@ -1229,7 +1863,13 @@
         return;
       }
 
-      appState.customQuestions[mode].unshift({ q, options: opts, answer: ans });
+      appState.customQuestions[mode].unshift({
+        q,
+        options: opts,
+        answer: ans,
+        note: 'AYSOLY için eklediğiniz özel soru! 💞'
+      });
+      appState.deckOrder = buildShuffledDeck(mode);
       persistState();
 
       document.getElementById('custom-q').value = '';
@@ -1237,11 +1877,10 @@
         document.getElementById(id).value = '';
       });
       document.getElementById('custom-msg').className = 'text-xs font-bold text-emerald-400';
-      document.getElementById('custom-msg').textContent = 'Özel sorunuz kaydedildi! Bu modda en başa eklendi.';
+      document.getElementById('custom-msg').textContent = 'Özel sorunuz kaydedildi! Deste güncellendi.';
       SoftAudio.reveal(true);
     });
 
-    // Canlı Firebase Bağlantı Modalı
     const syncModal = document.getElementById('sync-modal');
     document.getElementById('btn-open-sync').addEventListener('click', () => {
       document.getElementById('fb-db-url').value = appState.fbConfig.dbUrl || DEFAULT_FIREBASE_URL;
@@ -1279,15 +1918,14 @@
       document.getElementById('sync-status-msg').textContent = 'Demo Canlı Simülasyon aktif.';
     });
 
-    // Ses Butonu
     const btnSound = document.getElementById('btn-toggle-sound');
     btnSound.addEventListener('click', () => {
       const isMuted = SoftAudio.toggleMute();
       btnSound.textContent = isMuted ? '🔇' : '🔊';
     });
 
-    // Başlangıç senkronizasyonu
     updateRoleButtons();
+    renderCategoryButtons();
     document.getElementById('input-p1-name').value = appState.p1Name;
     document.getElementById('input-p2-name').value = appState.p2Name;
     document.getElementById('input-room-code').value = appState.roomCode;

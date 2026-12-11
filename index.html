@@ -93,15 +93,15 @@
           <div class="text-sm sm:text-base font-black tracking-tight text-white truncate">
             BİZİM OYUN
           </div>
-          <div id="header-room-status" class="text-[11px] text-rose-300/85 truncate">
-            Oda bekleniyor • Simülasyon / Canlı Mod
+          <div id="header-room-status" class="text-[11px] text-emerald-300/90 truncate">
+            Canlı Firebase Oda Hazır
           </div>
         </div>
       </div>
 
       <div class="flex items-center gap-1.5 sm:gap-2 flex-shrink-0">
         <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-fuchsia-950/60 border border-fuchsia-500/30 text-xs font-extrabold">
-          <span id="hud-p1-name" class="text-rose-300">Sen</span>
+          <span id="hud-p1-name" class="text-rose-300">Kadir</span>
           <span id="hud-p1-score" class="text-white">0</span>
           <span class="text-fuchsia-400">:</span>
           <span id="hud-p2-score" class="text-white">0</span>
@@ -120,7 +120,7 @@
         <button
           id="btn-open-sync"
           type="button"
-          class="px-2.5 py-2 rounded-xl bg-rose-950/70 hover:bg-rose-900 border border-rose-400/35 text-xs font-bold text-rose-200 cursor-pointer"
+          class="px-2.5 py-2 rounded-xl bg-emerald-950/70 hover:bg-emerald-900 border border-emerald-400/35 text-xs font-bold text-emerald-200 cursor-pointer"
           title="Uzak Mesafe Canlı Bağlantı Ayarları"
         >
           📡 <span class="hidden sm:inline">Canlı Bağlantı</span>
@@ -144,22 +144,45 @@
     <!-- 1. GİRİŞ & ODA KURMA / KATILMA EKRANI -->
     <section id="lobby-screen" class="glass-card rounded-3xl p-5 sm:p-7 space-y-5">
       <div class="text-center space-y-1.5">
-        <span class="inline-block px-3 py-1 rounded-full text-[11px] font-extrabold bg-rose-500/15 text-rose-300 border border-rose-400/30">
-          UZAK MESAFE & CANLI ODA SENKRONU • ANA EKRAN UYUMLU
+        <span class="inline-block px-3 py-1 rounded-full text-[11px] font-extrabold bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">
+          CANLI BULUT ODA BAĞLANTISI AKTİF
         </span>
         <h1 class="text-2xl sm:text-3xl font-black text-white">
           İkinize Özel 4 Oyun Modu
         </h1>
         <p class="text-xs sm:text-sm text-fuchsia-100/75 max-w-xl mx-auto">
-          İsimlerinizi yazın, ortak bir <strong>Oda Kodu</strong> açın veya girin; cevaplarınızı kilitlediğinizde ikinizde <strong>aynı anda</strong> açılsın.
+          Telefon rolünüzü seçin, aynı <strong>Oda Kodu</strong> ile bağlanın; cevaplarınızı kilitlediğinizde ikinizde <strong>aynı anda</strong> açılsın.
         </p>
       </div>
 
-      <!-- İsim ve Rol Alanları -->
+      <!-- Cihaz Rol Seçimi (İki Farklı Telefon İçin Kritik) -->
+      <div class="rounded-2xl bg-black/35 border border-fuchsia-400/30 p-3.5 space-y-2">
+        <div class="text-[11px] font-extrabold uppercase tracking-wider text-fuchsia-200">
+          📱 Bu Telefon Kimin? (Sen Oyuncu 1, Sevgilin Oyuncu 2 Seçmeli)
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <button
+            id="btn-role-p1"
+            type="button"
+            class="py-2.5 px-3 rounded-xl font-black text-xs sm:text-sm border transition cursor-pointer bg-rose-500/25 border-rose-400 text-rose-200"
+          >
+            👑 Oyuncu 1 (Oda Kuran)
+          </button>
+          <button
+            id="btn-role-p2"
+            type="button"
+            class="py-2.5 px-3 rounded-xl font-black text-xs sm:text-sm border transition cursor-pointer bg-slate-900/80 border-slate-700 text-slate-300"
+          >
+            💖 Oyuncu 2 (Katılan)
+          </button>
+        </div>
+      </div>
+
+      <!-- İsim Alanları -->
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div class="rounded-2xl bg-black/30 border border-fuchsia-500/20 p-3.5">
           <label class="block text-[11px] font-bold uppercase tracking-wider text-rose-300 mb-1">
-            Senin Adın (Oyuncu 1)
+            Oyuncu 1 Adı
           </label>
           <input
             id="input-p1-name"
@@ -172,13 +195,13 @@
 
         <div class="rounded-2xl bg-black/30 border border-fuchsia-500/20 p-3.5">
           <label class="block text-[11px] font-bold uppercase tracking-wider text-amber-300 mb-1">
-            Sevgilinin Adı (Oyuncu 2)
+            Oyuncu 2 Adı
           </label>
           <input
             id="input-p2-name"
             type="text"
             maxlength="18"
-            value="Canım"
+            value="Ayşe"
             class="w-full rounded-xl bg-slate-950/90 border border-fuchsia-500/30 px-3.5 py-2.5 text-sm font-bold text-white focus:outline-none focus:border-amber-400"
           />
         </div>
@@ -190,8 +213,8 @@
           <span class="text-xs font-extrabold uppercase tracking-wider text-fuchsia-200">
             🔑 Ortak Oda Kodu
           </span>
-          <span id="connection-mode-badge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30">
-            Demo Canlı Simülasyon Aktif
+          <span id="connection-mode-badge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+            Canlı Bulut Oda Aktif
           </span>
         </div>
 
@@ -219,8 +242,8 @@
           </button>
         </div>
 
-        <p class="text-[11px] text-fuchsia-100/70">
-          İki farklı telefondan gerçek uzak mesafe bağlantı için sağ üstteki <strong>Canlı Bağlantı</strong> menüsünden Firebase Realtime Database bilgilerinizi girebilir; henüz kurmadıysanız hemen <strong>Demo Canlı Simülasyon</strong> ile iki oyuncunun eşzamanlı kilitlenme & açılma akışını test edebilirsiniz.
+        <p id="room-feedback-msg" class="text-[11px] text-emerald-300/90">
+          Oda kodunu ikiniz de aynı yazıp aşağıdan bir oyun modu seçtiğinizde anlık eşleşirsiniz.
         </p>
       </div>
 
@@ -307,7 +330,7 @@
           <div class="px-3 py-1.5 rounded-xl bg-black/40 border border-fuchsia-500/25 text-xs font-extrabold">
             <span id="arena-p1-label" class="text-rose-300">Kadir</span>: <span id="arena-p1-score" class="text-white">0</span>
             <span class="mx-1 text-fuchsia-400">|</span>
-            <span id="arena-p2-label" class="text-amber-300">Canım</span>: <span id="arena-p2-score" class="text-white">0</span>
+            <span id="arena-p2-label" class="text-amber-300">Ayşe</span>: <span id="arena-p2-score" class="text-white">0</span>
           </div>
 
           <button
@@ -327,7 +350,7 @@
           <span id="p1-lock-state" class="font-extrabold text-slate-400">Seçiyor...</span>
         </div>
         <div id="p2-lock-card" class="rounded-2xl bg-black/35 border border-slate-800 p-3 flex items-center justify-between">
-          <span id="p2-lock-name" class="font-bold text-amber-300 truncate">Canım</span>
+          <span id="p2-lock-name" class="font-bold text-amber-300 truncate">Ayşe</span>
           <span id="p2-lock-state" class="font-extrabold text-slate-400">Seçiyor...</span>
         </div>
       </div>
@@ -384,7 +407,7 @@
             type="button"
             class="reflex-pad h-36 sm:h-44 rounded-3xl bg-amber-950/75 border-2 border-amber-400/50 flex flex-col items-center justify-center gap-1 cursor-pointer"
           >
-            <span id="reflex-p2-title" class="text-lg font-black text-amber-200">Canım</span>
+            <span id="reflex-p2-title" class="text-lg font-black text-amber-200">Ayşe</span>
             <span id="reflex-p2-sub" class="text-xs font-bold text-amber-300/80">Sinyali Bekle...</span>
           </button>
         </div>
@@ -470,7 +493,7 @@
       </div>
 
       <p class="text-xs text-slate-300 leading-relaxed">
-        İki farklı telefondan gerçek uzak mesafe eşleşme için ücretsiz bir <strong>Firebase Realtime Database</strong> projesinin <code class="text-amber-300">databaseURL</code> adresini (ve isteğe bağlı <code class="text-amber-300">apiKey</code>) girin. Boş bırakılırsa oyun <strong>Demo Canlı Simülasyon</strong> ile iki oyuncunun eşzamanlı kilitlenme & açılma akışını hemen çalıştırır.
+        Veritabanı bağlantınız varsayılan olarak <strong>aysoly-7cceb</strong> projenize tanımlıdır. İsterseniz farklı bir veritabanı adresi girebilir veya mevcut bağlantıyla doğrudan oynayabilirsiniz.
       </p>
 
       <div class="space-y-3 text-xs">
@@ -479,7 +502,7 @@
           <input
             id="fb-db-url"
             type="text"
-            placeholder="https://projeniz-default-rtdb.firebaseio.com"
+            placeholder="https://aysoly-7cceb-default-rtdb.europe-west1.firebasedatabase.app"
             class="w-full rounded-xl bg-slate-950 border border-fuchsia-500/30 px-3.5 py-2.5 text-white"
           />
         </div>
@@ -488,7 +511,7 @@
           <input
             id="fb-api-key"
             type="text"
-            placeholder="AIzaSy..."
+            placeholder="Boş bırakılabilir"
             class="w-full rounded-xl bg-slate-950 border border-fuchsia-500/30 px-3.5 py-2.5 text-white"
           />
         </div>
@@ -516,6 +539,11 @@
   </div>
 
   <script>
+    // =========================================================================
+    // 0. VARSAYILAN FIREBASE VERİTABANI ADRESİ
+    // =========================================================================
+    const DEFAULT_FIREBASE_URL = 'https://aysoly-7cceb-default-rtdb.europe-west1.firebasedatabase.app';
+
     // =========================================================================
     // 1. YUMUŞAK WEB AUDIO SES MOTORU (HARİCİ DOSYA GEREKTİRMEZ)
     // =========================================================================
@@ -607,7 +635,7 @@
       'Tatlı Not: Birbirinize en sevdiğiniz anıyı anlatma vakti 💞'
     ];
 
-    const STORAGE_KEY = 'bizim_oyun_couple_state_v1';
+    const STORAGE_KEY = 'bizim_oyun_couple_state_v2';
 
     function loadSavedState() {
       try {
@@ -621,6 +649,7 @@
     function persistState() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          role: appState.role,
           p1Name: appState.p1Name,
           p2Name: appState.p2Name,
           roomCode: appState.roomCode,
@@ -634,20 +663,21 @@
     const saved = loadSavedState();
 
     const appState = {
+      role: saved?.role || 'p1', // 'p1' veya 'p2'
       p1Name: saved?.p1Name || 'Kadir',
-      p2Name: saved?.p2Name || 'Canım',
+      p2Name: saved?.p2Name || 'Ayşe',
       roomCode: saved?.roomCode || 'BIZIM7',
       activeMode: 'know',
       roundIndex: 0,
       scores: saved?.scores || { p1: 0, p2: 0 },
       customQuestions: saved?.customQuestions || { know: [], riddle: [], harmony: [] },
-      fbConfig: saved?.fbConfig || { dbUrl: '', apiKey: '' },
-      // Canlı Oda Kilit Durumu: null veya 0..3
+      fbConfig: saved?.fbConfig && saved.fbConfig.dbUrl !== undefined
+        ? saved.fbConfig
+        : { dbUrl: DEFAULT_FIREBASE_URL, apiKey: '' },
       p1Choice: null,
       p2Choice: null,
       revealed: false,
-      // Refleks modu durumu
-      reflexPhase: 'waiting', // 'waiting' | 'go' | 'done'
+      reflexPhase: 'waiting',
       reflexTimer: null,
       reflexGoAt: 0
     };
@@ -668,7 +698,22 @@
       return `${base}/rooms/${cleanRoom}.json${authParam}`;
     }
 
-    async function pushRoomSync() {
+    async function patchRoomFields(fields) {
+      persistState();
+      if (!isFirebaseConfigured()) return;
+      try {
+        await fetch(getRoomEndpoint(), {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            ...fields,
+            updatedAt: Date.now()
+          })
+        });
+      } catch (e) {}
+    }
+
+    async function pushFullRoomState() {
       persistState();
       if (!isFirebaseConfigured()) return;
       try {
@@ -676,6 +721,8 @@
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
+            p1Name: appState.p1Name,
+            p2Name: appState.p2Name,
             mode: appState.activeMode,
             roundIndex: appState.roundIndex,
             p1Choice: appState.p1Choice,
@@ -696,62 +743,105 @@
         if (!data) return;
 
         let changed = false;
+
+        if (data.p1Name && data.p1Name !== appState.p1Name) {
+          appState.p1Name = data.p1Name;
+          document.getElementById('input-p1-name').value = data.p1Name;
+          changed = true;
+        }
+        if (data.p2Name && data.p2Name !== appState.p2Name) {
+          appState.p2Name = data.p2Name;
+          document.getElementById('input-p2-name').value = data.p2Name;
+          changed = true;
+        }
+
         if (data.mode && data.mode !== appState.activeMode && data.mode !== 'reflex') {
           appState.activeMode = data.mode;
           changed = true;
         }
+
         if (typeof data.roundIndex === 'number' && data.roundIndex !== appState.roundIndex) {
           appState.roundIndex = data.roundIndex;
-          appState.p1Choice = null;
-          appState.p2Choice = null;
-          appState.revealed = false;
-          changed = true;
-        }
-        if (data.p1Choice !== appState.p1Choice || data.p2Choice !== appState.p2Choice) {
           appState.p1Choice = data.p1Choice ?? null;
           appState.p2Choice = data.p2Choice ?? null;
+          appState.revealed = false;
           changed = true;
+        } else {
+          const remoteP1 = data.p1Choice ?? null;
+          const remoteP2 = data.p2Choice ?? null;
+          if (remoteP1 !== appState.p1Choice || remoteP2 !== appState.p2Choice) {
+            appState.p1Choice = remoteP1;
+            appState.p2Choice = remoteP2;
+            changed = true;
+          }
         }
+
         if (data.scores && (data.scores.p1 !== appState.scores.p1 || data.scores.p2 !== appState.scores.p2)) {
           appState.scores = { p1: Number(data.scores.p1) || 0, p2: Number(data.scores.p2) || 0 };
           changed = true;
         }
 
-        if (changed && !document.getElementById('arena-screen').classList.contains('hidden')) {
-          renderQuestionArena();
-          if (appState.p1Choice !== null && appState.p2Choice !== null && !appState.revealed) {
-            revealChoices();
+        if (changed) {
+          updateHeaderAndScores();
+          if (!document.getElementById('arena-screen').classList.contains('hidden')) {
+            renderQuestionArena();
+            if (appState.p1Choice !== null && appState.p2Choice !== null && !appState.revealed) {
+              revealChoices(false);
+            }
           }
         }
       } catch (e) {}
     }
 
-    // Simülasyon modunda karşı tarafın (Sevgilim) birkaç saniye içinde kendi cevabını kilitlemesi
     function scheduleDemoPartnerLock() {
       if (isFirebaseConfigured()) return;
-      if (appState.p2Choice !== null || appState.revealed) return;
+      const partnerKey = appState.role === 'p1' ? 'p2Choice' : 'p1Choice';
+      if (appState[partnerKey] !== null || appState.revealed) return;
 
       const list = getQuestionsForMode(appState.activeMode);
       const qObj = list[appState.roundIndex % list.length];
 
       setTimeout(() => {
-        if (appState.p2Choice !== null || appState.revealed) return;
+        if (appState[partnerKey] !== null || appState.revealed) return;
         if (document.getElementById('arena-screen').classList.contains('hidden')) return;
-        // %60 ihtimalle doğru/uyumlu şık, %40 ihtimalle başka şık seçer
         const pick = Math.random() < 0.6 ? qObj.answer : Math.floor(Math.random() * 4);
-        appState.p2Choice = pick;
+        appState[partnerKey] = pick;
         SoftAudio.lock();
         updateLockCards();
 
-        if (appState.p1Choice !== null) {
-          revealChoices();
+        if (appState.p1Choice !== null && appState.p2Choice !== null) {
+          revealChoices(true);
         }
       }, 1500);
     }
 
     // =========================================================================
-    // 4. SORU SEÇİMİ, KİLİTLEME VE EŞZAMANLI AÇILMA MANTIĞI
+    // 4. ROL SEÇİMİ, SORU KİLİTLEME VE EŞZAMANLI AÇILMA MANTIĞI
     // =========================================================================
+    function updateRoleButtons() {
+      const btn1 = document.getElementById('btn-role-p1');
+      const btn2 = document.getElementById('btn-role-p2');
+      if (appState.role === 'p1') {
+        btn1.className = 'py-2.5 px-3 rounded-xl font-black text-xs sm:text-sm border transition cursor-pointer bg-rose-500/25 border-rose-400 text-rose-200';
+        btn2.className = 'py-2.5 px-3 rounded-xl font-black text-xs sm:text-sm border transition cursor-pointer bg-slate-900/80 border-slate-700 text-slate-300';
+      } else {
+        btn1.className = 'py-2.5 px-3 rounded-xl font-black text-xs sm:text-sm border transition cursor-pointer bg-slate-900/80 border-slate-700 text-slate-300';
+        btn2.className = 'py-2.5 px-3 rounded-xl font-black text-xs sm:text-sm border transition cursor-pointer bg-amber-500/25 border-amber-400 text-amber-200';
+      }
+    }
+
+    document.getElementById('btn-role-p1').addEventListener('click', () => {
+      appState.role = 'p1';
+      updateRoleButtons();
+      persistState();
+    });
+
+    document.getElementById('btn-role-p2').addEventListener('click', () => {
+      appState.role = 'p2';
+      updateRoleButtons();
+      persistState();
+    });
+
     function getQuestionsForMode(mode) {
       const base = DEFAULT_QUESTIONS[mode] || [];
       const custom = appState.customQuestions[mode] || [];
@@ -765,12 +855,13 @@
         reflex: 'İki Kişilik Refleks',
         harmony: 'Senaryo & Uyum'
       };
-      const syncLabel = isFirebaseConfigured() ? 'Canlı Firebase Oda' : 'Demo Canlı Simülasyon';
+      const syncLabel = isFirebaseConfigured() ? 'Canlı Bulut Oda' : 'Demo Simülasyon';
+      const roleTag = appState.role === 'p1' ? appState.p1Name : appState.p2Name;
       document.getElementById('header-room-status').textContent =
-        `Oda: ${appState.roomCode} • ${syncLabel}`;
+        `Oda: ${appState.roomCode} • ${roleTag} • ${syncLabel}`;
 
       document.getElementById('connection-mode-badge').textContent =
-        isFirebaseConfigured() ? 'Canlı Bulut Oda Aktif' : 'Demo Canlı Simülasyon Aktif';
+        isFirebaseConfigured() ? 'Canlı Bulut Oda Aktif' : 'Demo Simülasyon Aktif';
 
       document.getElementById('hud-p1-name').textContent = appState.p1Name;
       document.getElementById('hud-p2-name').textContent = appState.p2Name;
@@ -782,7 +873,7 @@
       document.getElementById('arena-p1-score').textContent = appState.scores.p1;
       document.getElementById('arena-p2-score').textContent = appState.scores.p2;
 
-      document.getElementById('arena-mode-badge').textContent = `ODA: ${appState.roomCode}`;
+      document.getElementById('arena-mode-badge').textContent = `ODA: ${appState.roomCode} (${roleTag})`;
       document.getElementById('arena-title').textContent = modeNames[appState.activeMode] || 'Oyun';
     }
 
@@ -810,7 +901,7 @@
         p2State.className = 'font-extrabold text-amber-300';
         p2Card.className = 'rounded-2xl bg-amber-500/10 border border-amber-400/50 p-3 flex items-center justify-between';
       } else {
-        p2State.textContent = isFirebaseConfigured() ? 'Bekleniyor...' : 'Düşünüyor...';
+        p2State.textContent = 'Seçiyor...';
         p2State.className = 'font-extrabold text-slate-400';
         p2Card.className = 'rounded-2xl bg-black/35 border border-slate-800 p-3 flex items-center justify-between';
       }
@@ -821,10 +912,13 @@
       document.getElementById('question-mode-box').classList.remove('hidden');
       document.getElementById('reflex-mode-box').classList.add('hidden');
       document.getElementById('lock-status-strip').classList.remove('hidden');
-      document.getElementById('reveal-banner').classList.add('hidden');
+      if (!appState.revealed) {
+        document.getElementById('reveal-banner').classList.add('hidden');
+      }
 
       const list = getQuestionsForMode(appState.activeMode);
       const qObj = list[appState.roundIndex % list.length];
+      const myChoice = appState.role === 'p1' ? appState.p1Choice : appState.p2Choice;
 
       const turnStarter = appState.roundIndex % 2 === 0 ? appState.p1Name : appState.p2Name;
       document.getElementById('turn-or-meta-tag').textContent =
@@ -841,10 +935,10 @@
       qObj.options.forEach((optText, idx) => {
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.disabled = appState.p1Choice !== null || appState.revealed;
+        btn.disabled = myChoice !== null || appState.revealed;
         btn.className = 'option-btn rounded-2xl p-4 text-left flex items-center gap-3 cursor-pointer disabled:cursor-default';
 
-        if (appState.p1Choice === idx) {
+        if (myChoice === idx) {
           btn.classList.add('locked-choice');
         }
 
@@ -880,20 +974,22 @@
     }
 
     function handleSelectOption(idx) {
-      if (appState.p1Choice !== null || appState.revealed) return;
-      appState.p1Choice = idx;
+      const myKey = appState.role === 'p1' ? 'p1Choice' : 'p2Choice';
+      if (appState[myKey] !== null || appState.revealed) return;
+
+      appState[myKey] = idx;
       SoftAudio.lock();
       renderQuestionArena();
-      pushRoomSync();
+      patchRoomFields({ [myKey]: idx });
 
-      if (appState.p2Choice !== null) {
-        revealChoices();
+      if (appState.p1Choice !== null && appState.p2Choice !== null) {
+        revealChoices(true);
       } else {
         scheduleDemoPartnerLock();
       }
     }
 
-    function revealChoices() {
+    function revealChoices(shouldPushScores = true) {
       if (appState.revealed) return;
       appState.revealed = true;
 
@@ -908,8 +1004,10 @@
       if (appState.activeMode === 'harmony') {
         const matched = appState.p1Choice === appState.p2Choice;
         if (matched) {
-          appState.scores.p1 += 10;
-          appState.scores.p2 += 10;
+          if (shouldPushScores && appState.role === 'p1') {
+            appState.scores.p1 += 10;
+            appState.scores.p2 += 10;
+          }
           SoftAudio.reveal(true);
           headlineEl.textContent = '✨ TAM UYUM! İkiniz de aynı şeyi seçtiniz (+10 Ortak Puan)';
           detailEl.textContent = `İkiniz de "${letters[appState.p1Choice]}: ${qObj.options[appState.p1Choice]}" seçeneğinde buluştunuz!`;
@@ -921,8 +1019,10 @@
       } else {
         const p1Correct = appState.p1Choice === qObj.answer;
         const p2Correct = appState.p2Choice === qObj.answer;
-        if (p1Correct) appState.scores.p1 += 10;
-        if (p2Correct) appState.scores.p2 += 10;
+        if (shouldPushScores && appState.role === 'p1') {
+          if (p1Correct) appState.scores.p1 += 10;
+          if (p2Correct) appState.scores.p2 += 10;
+        }
         SoftAudio.reveal(p1Correct || p2Correct);
 
         headlineEl.textContent = `Doğru Cevap: ${letters[qObj.answer]} (${qObj.options[qObj.answer]})`;
@@ -932,10 +1032,12 @@
       }
 
       noteEl.textContent = SWEET_NOTES[appState.roundIndex % SWEET_NOTES.length];
-      document.getElementById('reveal-banner').classList.remove('hidden');
       renderQuestionArena();
       document.getElementById('reveal-banner').classList.remove('hidden');
-      pushRoomSync();
+
+      if (shouldPushScores && appState.role === 'p1') {
+        patchRoomFields({ scores: appState.scores });
+      }
     }
 
     document.getElementById('btn-next-round').addEventListener('click', () => {
@@ -944,7 +1046,11 @@
       appState.p2Choice = null;
       appState.revealed = false;
       renderQuestionArena();
-      pushRoomSync();
+      patchRoomFields({
+        roundIndex: appState.roundIndex,
+        p1Choice: null,
+        p2Choice: null
+      });
       scheduleDemoPartnerLock();
     });
 
@@ -1026,6 +1132,15 @@
     // =========================================================================
     // 6. EKRAN GEÇİŞLERİ, ODA YÖNETİMİ, ÖZEL SORU VE BAĞLANTI AYARLARI
     // =========================================================================
+    function syncInputsToState() {
+      appState.p1Name = (document.getElementById('input-p1-name').value || 'Kadir').trim();
+      appState.p2Name = (document.getElementById('input-p2-name').value || 'Ayşe').trim();
+      const code = (document.getElementById('input-room-code').value || appState.roomCode).trim().toUpperCase();
+      appState.roomCode = code || 'BIZIM7';
+      document.getElementById('input-room-code').value = appState.roomCode;
+      persistState();
+    }
+
     function enterMode(mode) {
       appState.activeMode = mode;
       appState.roundIndex = 0;
@@ -1044,18 +1159,18 @@
         startReflexRound();
       } else {
         renderQuestionArena();
-        pushRoomSync();
+        if (appState.role === 'p1') {
+          pushFullRoomState();
+        } else {
+          pullRoomSync();
+        }
         scheduleDemoPartnerLock();
       }
     }
 
     document.querySelectorAll('.mode-card').forEach((card) => {
       card.addEventListener('click', () => {
-        appState.p1Name = (document.getElementById('input-p1-name').value || 'Kadir').trim();
-        appState.p2Name = (document.getElementById('input-p2-name').value || 'Canım').trim();
-        const code = (document.getElementById('input-room-code').value || appState.roomCode).trim().toUpperCase();
-        appState.roomCode = code || 'BIZIM7';
-        persistState();
+        syncInputsToState();
         enterMode(card.getAttribute('data-mode'));
       });
     });
@@ -1076,16 +1191,17 @@
       document.getElementById('input-room-code').value = out;
     });
 
-    document.getElementById('btn-join-room').addEventListener('click', () => {
-      appState.p1Name = (document.getElementById('input-p1-name').value || 'Kadir').trim();
-      appState.p2Name = (document.getElementById('input-p2-name').value || 'Canım').trim();
-      const code = (document.getElementById('input-room-code').value || 'BIZIM7').trim().toUpperCase();
-      appState.roomCode = code || 'BIZIM7';
-      document.getElementById('input-room-code').value = appState.roomCode;
-      persistState();
+    document.getElementById('btn-join-room').addEventListener('click', async () => {
+      syncInputsToState();
       updateHeaderAndScores();
-      pullRoomSync();
       SoftAudio.lock();
+      if (appState.role === 'p1') {
+        await pushFullRoomState();
+      } else {
+        await pullRoomSync();
+      }
+      document.getElementById('room-feedback-msg').textContent =
+        `✓ "${appState.roomCode}" odasına ${appState.role === 'p1' ? appState.p1Name : appState.p2Name} olarak bağlandın! Şimdi aşağıdan oyun modunu seç.`;
     });
 
     // Özel Soru Modalı
@@ -1128,7 +1244,7 @@
     // Canlı Firebase Bağlantı Modalı
     const syncModal = document.getElementById('sync-modal');
     document.getElementById('btn-open-sync').addEventListener('click', () => {
-      document.getElementById('fb-db-url').value = appState.fbConfig.dbUrl || '';
+      document.getElementById('fb-db-url').value = appState.fbConfig.dbUrl || DEFAULT_FIREBASE_URL;
       document.getElementById('fb-api-key').value = appState.fbConfig.apiKey || '';
       document.getElementById('sync-status-msg').textContent = '';
       syncModal.classList.remove('hidden');
@@ -1171,6 +1287,7 @@
     });
 
     // Başlangıç senkronizasyonu
+    updateRoleButtons();
     document.getElementById('input-p1-name').value = appState.p1Name;
     document.getElementById('input-p2-name').value = appState.p2Name;
     document.getElementById('input-room-code').value = appState.roomCode;
@@ -1178,7 +1295,7 @@
 
     pollHandle = setInterval(() => {
       if (isFirebaseConfigured()) pullRoomSync();
-    }, 1800);
+    }, 1500);
   </script>
 </body>
 </html>

@@ -321,13 +321,13 @@
           >
             <div class="flex items-center justify-between">
               <span class="text-xl">🥪🍳🌯🍔🍕</span>
-              <span class="text-[10px] font-black px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950">MOD 5 • 15 KATEGORİ + YZ JÜRİ</span>
+              <span class="text-[10px] font-black px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950">MOD 5 • SIRALI AÇIK ARTIRMA</span>
             </div>
             <div class="mt-2 text-base sm:text-lg font-black text-amber-200">
-              20 TL Açık Artırma (Tamamen Rastgele Sıra • 6 + 6 Zorunlu)
+              20 TL Açık Artırma (Sıralı Teklif & "Alsın" Kuralı)
             </div>
             <p class="mt-1 text-xs text-fuchsia-100/85 leading-relaxed">
-              Ne geleceğini hiç tahmin edemezsiniz! 15 kategori, her turda karışık malzeme sırası ve sonunda <strong>Yapay Zekaya Sor</strong> ile "Kadir'in mi, Ayşe'nin mi yaptığı daha güzel?" jüri kararı!
+              Önce Oyuncu 1, sonra Oyuncu 2 teklif verir; sıra döndüğünde almak istemeyen <strong>Alsın</strong> tuşuna basar ve <strong>en son teklifi veren</strong> ürünü alır!
             </p>
           </button>
         </div>
@@ -438,12 +438,12 @@
         </div>
       </div>
 
-      <!-- MOD 5: 15 KATEGORİLİ 20 TL AÇIK ARTIRMA -->
+      <!-- MOD 5: SIRALI AÇIK ARTIRMA (OYUNCU 1 -> OYUNCU 2 -> ALSIN) -->
       <div id="auction-mode-box" class="hidden space-y-4">
         <div class="rounded-2xl bg-black/35 border border-amber-400/25 p-3 space-y-2.5">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-300">
-              15 Kategori • Her Turda Tamamen Rastgele Malzeme Sırası
+              15 Kategori • Sıralı Teklif & "Alsın" Butonu
             </span>
             <button
               id="btn-auc-restart"
@@ -457,7 +457,7 @@
           <div id="auc-category-buttons" class="flex flex-wrap gap-1.5"></div>
         </div>
 
-        <!-- Bütçe & 6/6 Kontenjan Göstergesi -->
+        <!-- Bütçe & Malzeme Sayacı -->
         <div class="grid grid-cols-2 gap-3 text-xs">
           <div class="rounded-2xl bg-rose-950/35 border border-rose-400/35 p-3 space-y-1">
             <div class="flex items-center justify-between font-black">
@@ -494,14 +494,14 @@
           <div class="text-center space-y-1.5">
             <div id="auc-item-emoji" class="text-4xl">🧀</div>
             <h3 id="auc-item-title" class="text-xl sm:text-2xl font-black text-white">Bol Kaşar</h3>
-            <p class="text-xs sm:text-sm text-fuchsia-100/80">
-              Sıra tamamen rastgele! Pas yok; ikiniz de teklif verin, fiyatı ve kime gideceğini belirleyin.
-            </p>
+            <div id="auc-highest-bid-banner" class="inline-block px-3.5 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-xs font-black text-amber-200">
+              Şu An En Son Teklif: Henüz verilmedi (0 TL)
+            </div>
           </div>
 
           <div class="rounded-2xl bg-black/40 border border-fuchsia-500/25 p-3.5 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-              <span id="auc-my-bid-label" class="font-bold text-rose-300">Senin Teklifin (TL):</span>
+              <span id="auc-turn-indicator" class="font-black text-emerald-300">Sıra: Kadir</span>
               <span id="auc-max-hint" class="text-amber-200 font-bold">Bütçen: 20 TL</span>
             </div>
 
@@ -512,58 +512,35 @@
                 min="0"
                 max="20"
                 step="1"
-                value="2"
+                value="1"
                 class="flex-1 rounded-xl bg-slate-950 border border-amber-400/40 px-3.5 py-2.5 text-base font-black text-amber-300 focus:outline-none focus:border-amber-300"
               />
               <button
-                id="btn-auc-lock-bid"
+                id="btn-auc-submit-bid"
                 type="button"
-                class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:brightness-110 text-slate-950 font-black text-sm cursor-pointer"
+                class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:brightness-110 text-slate-950 font-black text-sm cursor-pointer disabled:opacity-45"
               >
-                🔒 Teklifi Kilitle (Pas Yok)
+                💸 Teklif Ver
+              </button>
+              <button
+                id="btn-auc-let-take"
+                type="button"
+                class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-400 to-teal-500 hover:brightness-110 text-slate-950 font-black text-sm cursor-pointer disabled:opacity-45"
+              >
+                ✅ Alsın
               </button>
             </div>
 
             <div class="flex flex-wrap gap-1.5">
-              <button type="button" data-quick="0" class="auc-quick-btn px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-[11px] font-bold text-slate-200 cursor-pointer">0 TL</button>
               <button type="button" data-quick="1" class="auc-quick-btn px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-[11px] font-bold text-slate-200 cursor-pointer">1 TL</button>
+              <button type="button" data-quick="2" class="auc-quick-btn px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-[11px] font-bold text-slate-200 cursor-pointer">2 TL</button>
               <button type="button" data-quick="3" class="auc-quick-btn px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-[11px] font-bold text-slate-200 cursor-pointer">3 TL</button>
               <button type="button" data-quick="5" class="auc-quick-btn px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-[11px] font-bold text-slate-200 cursor-pointer">5 TL</button>
               <button type="button" data-quick="8" class="auc-quick-btn px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-[11px] font-bold text-slate-200 cursor-pointer">8 TL</button>
             </div>
 
-            <div id="auc-lock-status" class="text-xs font-bold text-fuchsia-200">
-              Teklifler bekleniyor...
-            </div>
-          </div>
-
-          <div id="auc-round-outcome" class="hidden rounded-2xl bg-emerald-950/55 border border-emerald-400/40 p-4 space-y-3">
-            <div id="auc-outcome-text" class="text-xs sm:text-sm font-black text-emerald-300"></div>
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex flex-wrap items-center gap-2">
-                <button
-                  id="btn-auc-give-p1"
-                  type="button"
-                  class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-extrabold text-xs cursor-pointer"
-                >
-                  Bu Malzeme <span id="auc-give-p1-name">Kadir</span>'e Gitsin
-                </button>
-                <button
-                  id="btn-auc-give-p2"
-                  type="button"
-                  class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs cursor-pointer"
-                >
-                  Bu Malzeme <span id="auc-give-p2-name">Ayşe</span>'ye Gitsin
-                </button>
-              </div>
-
-              <button
-                id="btn-auc-next"
-                type="button"
-                class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs sm:text-sm cursor-pointer"
-              >
-                Sonraki Malzeme →
-              </button>
+            <div id="auc-status-line" class="text-xs font-bold text-fuchsia-200">
+              Önce Oyuncu 1 teklif versin; sonra Oyuncu 2 teklif verir veya "Alsın" der.
             </div>
           </div>
         </div>
@@ -932,7 +909,7 @@
       }
     };
 
-    const STORAGE_KEY = 'aysoly_couple_state_v7';
+    const STORAGE_KEY = 'aysoly_couple_state_v8';
 
     function loadSavedState() {
       try {
@@ -984,10 +961,10 @@
         step: 0,
         budgets: { p1: 20, p2: 20 },
         bags: { p1: [], p2: [] },
-        bids: { p1: null, p2: null },
-        outcomeReady: false,
-        lastWinner: null,
-        lastPrice: 0,
+        turn: 'p1',
+        highestBidder: null,
+        highestAmount: 0,
+        statusNote: 'Önce Oyuncu 1 teklif versin; sonra Oyuncu 2 teklif verir veya "Alsın" der.',
         finished: false,
         aiVerdict: ''
       }
@@ -1028,10 +1005,10 @@
         step: 0,
         budgets: { p1: 20, p2: 20 },
         bags: { p1: [], p2: [] },
-        bids: { p1: null, p2: null },
-        outcomeReady: false,
-        lastWinner: null,
-        lastPrice: 0,
+        turn: 'p1',
+        highestBidder: null,
+        highestAmount: 0,
+        statusNote: `Sıra ${appState.p1Name}'de: ilk teklifi ver.`,
         finished: false,
         aiVerdict: ''
       };
@@ -1073,25 +1050,21 @@
 
       const remarksP1Win = [
         `Bence ${appState.p1Name}'in yaptığı ${dishName} daha güzel! (${p1ListText} uyumu efsane.) ${p2AbsurdNote}`,
-        `Jüri kararını verdi: ${appState.p1Name}'in ${dishName} tabağı açık ara daha iştah açıcı! ${appState.p2Name}'in tabağında ${p2AbsurdNote.charAt(0).toLowerCase() + p2AbsurdNote.slice(1)}`
+        `Jüri kararını verdi: ${appState.p1Name}'in ${dishName} tabağı açık ara daha iştah açıcı! ${p2AbsurdNote}`
       ];
 
       const remarksP2Win = [
         `Bence ${appState.p2Name}'in yaptığı ${dishName} daha güzel! (${p2ListText} kombinasyonu şahane.) ${p1AbsurdNote}`,
-        `Jüri kararını verdi: ${appState.p2Name}'in ${dishName} tabağı daha lezzetli ve dengeli olmuş! ${appState.p1Name}'in tabağında ${p1AbsurdNote.charAt(0).toLowerCase() + p1AbsurdNote.slice(1)}`
+        `Jüri kararını verdi: ${appState.p2Name}'in ${dishName} tabağı daha lezzetli ve dengeli olmuş! ${p1AbsurdNote}`
       ];
 
       const remarksTie = [
-        `İkiniz de ${s1} puanla başa baş gittiniz! ${appState.p1Name}'in ${dishName} tabağında ${p1ListText}, ${appState.p2Name}'in tabağında ise ${p2ListText} var; bence ikisi de ayrı güzel ama küçük farkla karar sizde!`,
-        `Tam eşitlik çıktı! (${s1} - ${s2}). Bütçe ve malzeme dengesine bakınca iki ${dishName} de masaya gelse afiyetle yenir; bence kazananı kendi aranızda belirleyin!`
+        `İkiniz de ${s1} puanla başa baş gittiniz! ${appState.p1Name}'in ${dishName} tabağında ${p1ListText}, ${appState.p2Name}'in tabağında ise ${p2ListText} var; karar sizde!`,
+        `Tam eşitlik çıktı! (${s1} - ${s2}). İki ${dishName} de masaya gelse afiyetle yenir; bence kazananı kendi aranızda belirleyin!`
       ];
 
-      if (s1 > s2) {
-        return remarksP1Win[secureRandomInt(remarksP1Win.length)];
-      }
-      if (s2 > s1) {
-        return remarksP2Win[secureRandomInt(remarksP2Win.length)];
-      }
+      if (s1 > s2) return remarksP1Win[secureRandomInt(remarksP1Win.length)];
+      if (s2 > s1) return remarksP2Win[secureRandomInt(remarksP2Win.length)];
       return remarksTie[secureRandomInt(remarksTie.length)];
     }
 
@@ -1112,9 +1085,6 @@
       document.getElementById('auc-bag1-score').textContent = `Puan: ${scoreAuctionBag(auc.bags.p1)}`;
       document.getElementById('auc-bag2-score').textContent = `Puan: ${scoreAuctionBag(auc.bags.p2)}`;
 
-      document.getElementById('auc-give-p1-name').textContent = appState.p1Name;
-      document.getElementById('auc-give-p2-name').textContent = appState.p2Name;
-
       const bag1El = document.getElementById('auc-bag1-list');
       const bag2El = document.getElementById('auc-bag2-list');
       bag1El.innerHTML = auc.bags.p1.length
@@ -1123,16 +1093,6 @@
       bag2El.innerHTML = auc.bags.p2.length
         ? auc.bags.p2.map((x) => `<li class="flex justify-between"><span>${x.emoji} ${x.name} ${x.isAbsurd ? '<span class="text-rose-400 font-bold">(Absürt)</span>' : ''}</span><span class="text-amber-300 font-bold">${x.paid} TL</span></li>`).join('')
         : '<li class="text-slate-500">Henüz malzeme yok</li>';
-
-      const myBudget = appState.role === 'p1' ? auc.budgets.p1 : auc.budgets.p2;
-      const myBid = appState.role === 'p1' ? auc.bids.p1 : auc.bids.p2;
-      const bidInput = document.getElementById('auc-bid-input');
-      bidInput.max = String(myBudget);
-      if (Number(bidInput.value) > myBudget) bidInput.value = String(myBudget);
-
-      document.getElementById('auc-my-bid-label').textContent =
-        `${appState.role === 'p1' ? appState.p1Name : appState.p2Name} Teklifi (TL):`;
-      document.getElementById('auc-max-hint').textContent = `Bütçen: ${myBudget} TL`;
 
       if (auc.finished || auc.step >= auc.items.length) {
         auc.finished = true;
@@ -1152,8 +1112,7 @@
           winEl.textContent = `🤝 Tam Eşitlik! İkiniz de ${s1} puan topladınız!`;
         }
         detEl.textContent =
-          `Kalan Bütçe → ${appState.p1Name}: ${auc.budgets.p1} TL (6/6) • ` +
-          `${appState.p2Name}: ${auc.budgets.p2} TL (6/6).`;
+          `Kalan Bütçe → ${appState.p1Name}: ${auc.budgets.p1} TL • ${appState.p2Name}: ${auc.budgets.p2} TL.`;
 
         const verdictBox = document.getElementById('auc-ai-verdict-box');
         if (auc.aiVerdict) {
@@ -1184,52 +1143,60 @@
       document.getElementById('auc-item-emoji').textContent = item.emoji;
       document.getElementById('auc-item-title').textContent = item.name;
 
-      const p1Locked = auc.bids.p1 !== null;
-      const p2Locked = auc.bids.p2 !== null;
+      const leaderName = auc.highestBidder === 'p1'
+        ? appState.p1Name
+        : (auc.highestBidder === 'p2' ? appState.p2Name : null);
 
-      bidInput.disabled = myBid !== null || auc.outcomeReady;
-      document.getElementById('btn-auc-lock-bid').disabled = myBid !== null || auc.outcomeReady;
+      document.getElementById('auc-highest-bid-banner').textContent = leaderName
+        ? `En Son Teklif: ${leaderName} — ${auc.highestAmount} TL`
+        : `En Son Teklif: Henüz verilmedi (0 TL)`;
 
-      document.getElementById('auc-lock-status').textContent =
-        `${appState.p1Name}: ${p1Locked ? '🔒 Kilitlendi' : 'Teklif giriyor...'} • ` +
-        `${appState.p2Name}: ${p2Locked ? '🔒 Kilitlendi' : 'Teklif giriyor...'}`;
+      const activeTurnName = auc.turn === 'p1' ? appState.p1Name : appState.p2Name;
+      const activeBudget = auc.budgets[auc.turn];
+      document.getElementById('auc-turn-indicator').textContent = `Sıra: ${activeTurnName}`;
+      document.getElementById('auc-max-hint').textContent = `${activeTurnName} Bütçesi: ${activeBudget} TL`;
 
-      const outcomeBox = document.getElementById('auc-round-outcome');
-      if (auc.outcomeReady) {
-        outcomeBox.classList.remove('hidden');
-        const suggestedWinner = auc.lastWinner || (auc.bags.p1.length >= 6 ? 'p2' : (auc.bags.p2.length >= 6 ? 'p1' : (auc.bids.p1 >= auc.bids.p2 ? 'p1' : 'p2')));
-        const winName = suggestedWinner === 'p1' ? appState.p1Name : appState.p2Name;
-        document.getElementById('auc-outcome-text').textContent =
-          `Teklifler: ${appState.p1Name} = ${auc.bids.p1} TL | ${appState.p2Name} = ${auc.bids.p2} TL → ` +
-          `Önerilen Alıcı: ${winName} (${auc.lastPrice} TL). Kime gideceğini aşağıdan seçebilirsiniz!`;
-      } else {
-        outcomeBox.classList.add('hidden');
+      const bidInput = document.getElementById('auc-bid-input');
+      bidInput.max = String(activeBudget);
+      const minSuggested = Math.min(activeBudget, Math.max(0, auc.highestBidder ? auc.highestAmount + 1 : 1));
+      if (Number(bidInput.value) > activeBudget) {
+        bidInput.value = String(activeBudget);
+      } else if (Number(bidInput.value) < minSuggested && activeBudget >= minSuggested) {
+        bidInput.value = String(minSuggested);
       }
+
+      // Aktif sırada olan oyuncu kendi ekranından veya tek cihazdan oynayabilir
+      const canAct = appState.role === auc.turn || !isFirebaseConfigured();
+      bidInput.disabled = !canAct;
+      document.getElementById('btn-auc-submit-bid').disabled = !canAct;
+      document.getElementById('btn-auc-let-take').disabled = !canAct;
+
+      document.getElementById('auc-status-line').textContent =
+        auc.statusNote || `${activeTurnName} teklif versin veya "Alsın" tuşuna bassın.`;
     }
 
-    function assignCurrentAuctionItem(targetRole) {
+    function finalizeItemToRecipient(recipientRole, priceToPay) {
       const auc = appState.auction;
       if (auc.finished || auc.step >= auc.items.length) return;
 
-      let recipient = targetRole;
-      if (auc.bags[recipient].length >= 6) {
-        recipient = recipient === 'p1' ? 'p2' : 'p1';
+      let buyer = recipientRole || auc.highestBidder || 'p1';
+      if (auc.bags[buyer].length >= 6) {
+        buyer = buyer === 'p1' ? 'p2' : 'p1';
       }
-      if (auc.bags[recipient].length >= 6) return;
 
       const item = auc.items[auc.step];
-      const proposedPrice = Number(auc.bids[recipient] ?? 0);
-      const paid = Math.max(0, Math.min(proposedPrice, auc.budgets[recipient]));
-
-      auc.budgets[recipient] -= paid;
-      auc.bags[recipient].push({
+      const paid = Math.max(0, Math.min(Number(priceToPay || 0), auc.budgets[buyer]));
+      auc.budgets[buyer] -= paid;
+      auc.bags[buyer].push({
         emoji: item.emoji,
         name: item.name,
         isAbsurd: item.isAbsurd,
         paid
       });
 
+      const buyerName = buyer === 'p1' ? appState.p1Name : appState.p2Name;
       const nextStep = auc.step + 1;
+
       if (auc.bags.p1.length === 6 || auc.bags.p2.length === 6) {
         const other = auc.bags.p1.length === 6 ? 'p2' : 'p1';
         for (let i = nextStep; i < auc.items.length && auc.bags[other].length < 6; i++) {
@@ -1245,19 +1212,69 @@
         auc.finished = true;
       } else {
         auc.step = nextStep;
+        auc.turn = 'p1';
+        auc.highestBidder = null;
+        auc.highestAmount = 0;
+        auc.statusNote = `${buyerName} ürünü ${paid} TL'ye aldı! Yeni malzeme için sıra ${appState.p1Name}'de.`;
       }
-
-      auc.bids = { p1: null, p2: null };
-      auc.outcomeReady = false;
-      auc.lastWinner = null;
-      auc.lastPrice = 0;
 
       SoftAudio.reveal(!item.isAbsurd);
       renderAuction();
       pushFullRoomState();
     }
 
-    // Malzemeler bittiğinde Yapay Zekaya Sor: yeni malzeme vermez, Kadir'in mi Ayşe'nin mi yaptığı daha güzel onu söyler
+    // Teklif Ver butonu: teklifi kaydeder ve sırayı diğer oyuncuya geçirir
+    document.getElementById('btn-auc-submit-bid').addEventListener('click', () => {
+      const auc = appState.auction;
+      if (auc.finished) return;
+
+      const currentBidder = auc.turn;
+      const maxBudget = auc.budgets[currentBidder];
+      let val = Math.floor(Number(document.getElementById('auc-bid-input').value));
+      if (Number.isNaN(val) || val < 0) val = 0;
+      if (val > maxBudget) val = maxBudget;
+
+      // Eğer önceki teklif varsa ve yeni teklif daha düşükse en az mevcut teklife eşit veya büyük yap
+      if (auc.highestBidder && auc.highestBidder !== currentBidder && val < auc.highestAmount) {
+        val = Math.min(maxBudget, auc.highestAmount);
+      }
+
+      auc.highestBidder = currentBidder;
+      auc.highestAmount = val;
+
+      const nextTurn = currentBidder === 'p1' ? 'p2' : 'p1';
+      auc.turn = nextTurn;
+      const bidderName = currentBidder === 'p1' ? appState.p1Name : appState.p2Name;
+      const nextName = nextTurn === 'p1' ? appState.p1Name : appState.p2Name;
+
+      auc.statusNote = `${bidderName} ${val} TL teklif verdi! Sıra ${nextName}'de: teklif ver veya "Alsın" de.`;
+      SoftAudio.lock();
+      renderAuction();
+      pushFullRoomState();
+    });
+
+    // "Alsın" butonu: mevcut oyuncu almak istemediğinde en son teklifi veren oyuncuya ürünü verir
+    document.getElementById('btn-auc-let-take').addEventListener('click', () => {
+      const auc = appState.auction;
+      if (auc.finished) return;
+
+      const decliner = auc.turn;
+      const otherPlayer = decliner === 'p1' ? 'p2' : 'p1';
+      // En son teklifi veren varsa o alır; henüz kimse teklif vermediyse (ör. Oyuncu 1 0 TL ile başlatıp Oyuncu 2 "Alsın" dediyse) Oyuncu 1 alır
+      const winner = auc.highestBidder || otherPlayer;
+      const price = auc.highestBidder ? auc.highestAmount : 0;
+
+      finalizeItemToRecipient(winner, price);
+    });
+
+    document.querySelectorAll('.auc-quick-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const activeBudget = appState.auction.budgets[appState.auction.turn];
+        const qVal = Math.min(activeBudget, Number(btn.getAttribute('data-quick')) || 0);
+        document.getElementById('auc-bid-input').value = String(qVal);
+      });
+    });
+
     document.getElementById('btn-auc-ask-ai').addEventListener('click', () => {
       appState.auction.aiVerdict = generateAiJudgeVerdict();
       SoftAudio.reveal(true);
@@ -1267,53 +1284,6 @@
 
     document.getElementById('btn-auc-finish-restart').addEventListener('click', () => {
       initAuction(appState.auction.category);
-    });
-
-    document.getElementById('btn-auc-lock-bid').addEventListener('click', () => {
-      const auc = appState.auction;
-      if (auc.finished || auc.outcomeReady) return;
-
-      const myRole = appState.role;
-      const myBudget = auc.budgets[myRole];
-      let val = Math.floor(Number(document.getElementById('auc-bid-input').value));
-      if (Number.isNaN(val) || val < 0) val = 0;
-      if (val > myBudget) val = myBudget;
-
-      auc.bids[myRole] = val;
-      SoftAudio.lock();
-
-      if (auc.bids.p1 !== null && auc.bids.p2 !== null) {
-        auc.outcomeReady = true;
-        if (auc.bags.p1.length >= 6) {
-          auc.lastWinner = 'p2';
-          auc.lastPrice = auc.bids.p2;
-        } else if (auc.bags.p2.length >= 6) {
-          auc.lastWinner = 'p1';
-          auc.lastPrice = auc.bids.p1;
-        } else {
-          auc.lastWinner = auc.bids.p1 >= auc.bids.p2 ? 'p1' : 'p2';
-          auc.lastPrice = auc.bids[auc.lastWinner];
-        }
-      }
-
-      renderAuction();
-      pushFullRoomState();
-    });
-
-    document.querySelectorAll('.auc-quick-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const myBudget = appState.auction.budgets[appState.role];
-        const qVal = Math.min(myBudget, Number(btn.getAttribute('data-quick')) || 0);
-        document.getElementById('auc-bid-input').value = String(qVal);
-      });
-    });
-
-    document.getElementById('btn-auc-give-p1').addEventListener('click', () => assignCurrentAuctionItem('p1'));
-    document.getElementById('btn-auc-give-p2').addEventListener('click', () => assignCurrentAuctionItem('p2'));
-    document.getElementById('btn-auc-next').addEventListener('click', () => {
-      const auc = appState.auction;
-      const suggested = auc.lastWinner || (auc.bids.p1 >= auc.bids.p2 ? 'p1' : 'p2');
-      assignCurrentAuctionItem(suggested);
     });
 
     document.getElementById('btn-auc-restart').addEventListener('click', () => {
@@ -1497,7 +1467,7 @@
         riddle: 'Sıra Sende',
         reflex: 'İki Kişilik Refleks',
         harmony: 'Senaryo & Uyum',
-        auction: 'AYSOLY • 20 TL Rastgele Açık Artırma'
+        auction: 'AYSOLY • Sıralı 20 TL Açık Artırma'
       };
       const syncLabel = isFirebaseConfigured() ? 'Canlı Bulut Oda' : 'Demo Simülasyon';
       const roleTag = appState.role === 'p1' ? appState.p1Name : appState.p2Name;
